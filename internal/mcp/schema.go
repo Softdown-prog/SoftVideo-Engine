@@ -27,7 +27,9 @@ func schemaFor(t reflect.Type)schema{
   if len(required)>0{s["required"]=required}
   return s
  case reflect.Slice:return schema{"type":"array","items":schemaFor(t.Elem())}
- case reflect.Int,reflect.Int64:return schema{"type":"integer"}
+ case reflect.Int,reflect.Int64:
+  if s,ok:=colorSchema(t);ok{return s}
+  return schema{"type":"integer"}
  case reflect.String:
   if t==reflect.TypeOf(timeline.EncodingProfile("")){return schema{"type":"string","enum":timeline.EncodingProfiles()}}
   return schema{"type":"string"}

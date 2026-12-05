@@ -19,6 +19,10 @@ type Clip struct {
  MediaID string `json:"media_id"`
  StartMS int64 `json:"start_ms"`
  DurationMS int64 `json:"duration_ms"`
+ Brightness Brightness `json:"brightness,omitempty"`
+ Contrast Contrast `json:"contrast,omitempty"`
+ Saturation Saturation `json:"saturation,omitempty"`
+ Gamma Gamma `json:"gamma,omitempty"`
  Caption string `json:"caption,omitempty"`
  CaptionPosition string `json:"caption_position,omitempty"`
  CaptionSize int `json:"caption_size,omitempty"`
