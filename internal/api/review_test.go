@@ -1,0 +1,36 @@
+package api
+
+import (
+ "bytes"
+ "context"
+ "image/jpeg"
+ "net/http/httptest"
+ "os/exec"
+ "testing"
+ "time"
+
+ "github.com/Softdown-prog/SoftVideo-Engine/internal/jobs"
+ "github.com/Softdown-prog/SoftVideo-Engine/internal/timeline"
+)
+
+type previewRenderer struct{}
+func(previewRenderer)Render(ctx context.Context,_ timeline.Project,out string)error{
+ return exec.CommandContext(ctx,"ffmpeg","-v","error","-f","lavfi","-i","color=blue:s=90x160:r=30:d=1","-c:v","libx264","-threads","1",out).Run()
+}
+
+func TestReviewAPI(t *testing.T){
+ q,err:=jobs.New(t.TempDir(),previewRenderer{});if err!=nil{t.Fatal(err)};defer q.Close()
+ h:=NewWithJobs(nil,q)
+ request:=func(path string)*httptest.ResponseRecorder{w:=httptest.NewRecorder();h.ServeHTTP(w,httptest.NewRequest("GET",path,nil));return w}
+ j,err:=q.Submit(timeline.Project{Version:1,Width:90,Height:160,FPS:30,Clips:[]timeline.Clip{{MediaID:"x",DurationMS:1000}}});if err!=nil{t.Fatal(err)}
+ deadline:=time.Now().Add(5*time.Second)
+ for time.Now().Before(deadline){j,err=q.Get(j.ID);if err!=nil{t.Fatal(err)};if j.Status==jobs.Succeeded{break};time.Sleep(10*time.Millisecond)}
+ if j.Status!=jobs.Succeeded{t.Fatal(j.Status)}
+ path:="/v1/jobs/"+j.ID+"/frame"
+ w:=request(path+"?at_ms=500&max_edge=160")
+ if w.Code!=200||w.Header().Get("Content-Type")!="image/jpeg"{t.Fatal(w.Code,w.Body.String())}
+ cfg,err:=jpeg.DecodeConfig(bytes.NewReader(w.Body.Bytes()));if err!=nil||cfg.Width!=90||cfg.Height!=160{t.Fatal(cfg,err)}
+ for _,tc:=range []struct{path string;code int}{
+  {path,400},{path+"?at_ms=-1",400},{path+"?at_ms=0&max_edge=999",400},{path+"?at_ms=0&at_ms=1",400},{path+"?at_ms=0&file=/etc/passwd",400},{path+"?at_ms=2000",422},{"/v1/jobs/unknown/frame?at_ms=0",404},
+ }{if w=request(tc.path);w.Code!=tc.code{t.Errorf("%s: got %d want %d",tc.path,w.Code,tc.code)}}
+}
