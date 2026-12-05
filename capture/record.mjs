@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {performance} from "node:perf_hooks";
 import {validateScenario} from "./scenario.mjs";
+import {gameContext,navigateGame} from "./context.mjs";
 
 export async function record(scenario, output) {
   const s = validateScenario(scenario);
@@ -13,25 +14,10 @@ export async function record(scenario, output) {
   try {
     browser = await chromium.launch({headless:true, timeout:15000});
     const size = {width:s.width, height:s.height};
-    const context = await browser.newContext({
-      viewport:size, deviceScaleFactor:1, recordVideo:{dir,size},
-      acceptDownloads:false, serviceWorkers:"block",
-    });
-    context.setDefaultTimeout(5000);
-    context.setDefaultNavigationTimeout(15000);
-    await context.route("**/*", async route => {
-      let allowed = false;
-      try { allowed = new URL(route.request().url()).origin === s.origin; } catch {}
-      if (allowed) await route.continue();
-      else await route.abort();
-    });
-    await context.routeWebSocket("**/*", ws => ws.close());
-    const page = await context.newPage();
-    context.on("page", other => {if (other !== page) void other.close().catch(() => {});});
+    const {context,page}=await gameContext(browser,s,{recordVideo:{dir,size}});
     const video = page.video();
     if (!video) throw new Error("video recording unavailable");
-    const response = await page.goto(s.url, {waitUntil:"load"});
-    if (!response?.ok() || new URL(page.url()).origin !== s.origin) throw new Error("game navigation failed");
+    await navigateGame(page,s);
     const start = performance.now();
     for (const step of s.steps) {
       if (performance.now() - start > s.duration_ms + 5000) throw new Error("capture action budget exceeded");
