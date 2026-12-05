@@ -1,0 +1,51 @@
+# Segunda etapa — edição audiovisual avançada
+
+## Diretrizes
+
+Manter Go como orquestrador e FFmpeg como motor principal. Python é opcional para processamento especializado (reconhecimento de fala, segmentação e restauração), em processo/container separado, somente depois de benchmark. Não introduzir GPU ou modelos pesados como requisito da VPS de 4 vCPU/4 GB. A captura e a codificação permanecem separadas quando possível. Sem publicação ou alteração da VPS nesta etapa.
+
+Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos novos opcionais, defaults neutros, validação semântica e limites de custo. Nenhum agente pode fornecer expressões FFmpeg, comandos shell, fontes/caminhos arbitrários ou URLs. Catálogos fechados, parâmetros numéricos limitados e testes com imagens/vídeos reais sintéticos. Manter uma responsabilidade por arquivo, até 200 arquivos por pasta. Cada microtarefa tem teste de regressão, documentação, CI verde e atualização do catálogo.
+
+## 9 — qualidade de imagem e codificação
+
+- [ ] 9A: perfis de codificação (econômico, padrão, alta qualidade), CRF e preset controlados; comportamento legado intacto, inclusive composição com transições.
+- [ ] 9B: ajustes de brilho, contraste, saturação e gamma por clipe; filtros antes de molduras e legendas; testes de luminância e cor.
+- [ ] 9C: nitidez moderada, redução de ruído e métodos de escala (bicúbico, Lanczos, vizinho mais próximo para pixel art); comparar resultados sem prometer recuperar detalhes perdidos.
+- [ ] 9D: presets neutro, gameplay/pixel art, vídeo real e cinematográfico; permitir ajustes controlados, não aplicar automaticamente.
+- [ ] 9E: análise de nitidez, exposição e métricas de qualidade; amostragem limitada e comparação de antes/depois.
+
+## 10 — catálogo de transições
+
+- [ ] 10A: xfade com lista fechada de fade, fadeblack, fadewhite, wipeleft/right/up/down, slideleft/right/up/down.
+- [ ] 10B: transições radiais, zoom e desfoque somente se suportadas pela versão FFmpeg do Docker; limites de resolução, duração e custo.
+- [ ] 10C: presets de duração, curvas de áudio, testes de contagem de quadros, continuidade e composição com legendas.
+
+## 11 — molduras e composição
+
+- [ ] 11A: margens independentes, bordas, paleta e posicionamento do vídeo; não encobrir o HUD.
+- [ ] 11B: fundo desfocado, gradientes, layout vertical com região de título e rodapé.
+- [ ] 11C: overlays e logos PNG importados por ID, opacidade e posição; validar tamanho, transparência e limites.
+- [ ] 11D: templates reutilizáveis de divulgação de jogos, chamadas para ação e áreas seguras de interfaces sociais.
+
+## 12 — tipografia e legendas
+
+- [ ] 12A: catálogo de fontes instaladas/licenciadas, cor, contorno, sombra, fundo e alinhamento.
+- [ ] 12B: posições seguras, quebra de linhas, múltiplas regiões, validação de texto fora do quadro.
+- [ ] 12C: animações de entrada e saída, realce de palavras por tempo e importação SRT/VTT.
+- [ ] 12D: transcrição automática opcional em módulo independente; avaliar consumo antes de escolher modelo.
+
+## 13 — movimento e áudio
+
+- [ ] 13A: velocidade por clipe, câmera lenta/aceleração, sincronização audiovisual e limites.
+- [ ] 13B: curvas de zoom, recorte e reenquadramento; estabilização como opção posterior.
+- [ ] 13C: normalização de loudness, equalização, redução de ruído e ducking de trilha.
+- [ ] 13D: efeitos sonoros por ID, posicionamento temporal e fades de volume.
+
+## 14 — ferramentas de agente e validação
+
+- [ ] Catálogo de capacidades via REST/MCP e exemplos de timeline; esquemas acompanham os campos novos.
+- [ ] Comparação visual antes/depois, presets de exportação 9:16/16:9/1:1, 720p/1080p; respeitar limites da VPS.
+- [ ] Testes de trailers de Terrania e Lan House Simulator em ambiente autorizado, sem modificar gameplay; validar legibilidade de pixel art e HUD.
+- [ ] Benchmark CPU/RAM/disco; quotas, limpeza de histórico, isolamento e interoperabilidade MCP independente continuam pendentes da primeira etapa.
+
+Ordem inicial: corrigir CI Docker, perfis de exportação, ajustes de imagem e catálogo de transições. Depois molduras e legendas. Recursos pesados (interpolação, super-resolução neural, restauração) são experimentais e não devem ser ativados por padrão. Aumento de resolução ou FPS não cria detalhes ou movimento reais ausentes no material original.

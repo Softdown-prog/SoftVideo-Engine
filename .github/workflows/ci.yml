@@ -58,7 +58,8 @@ jobs:
           fi
           docker compose up -d --wait --wait-timeout 90
           docker compose exec -T engine ffmpeg -nostdin -v error -f lavfi -i color=blue:s=160x90:r=30:d=2 -c:v libx264 -threads 1 /tmp/smoke.mp4
-          docker compose cp engine:/tmp/smoke.mp4 "$RUNNER_TEMP/smoke.mp4"
+          docker compose exec -T engine cat /tmp/smoke.mp4 > "$RUNNER_TEMP/smoke.mp4"
+          test -s "$RUNNER_TEMP/smoke.mp4"
           python3 scripts/docker-smoke.py render "$RUNNER_TEMP/smoke.mp4" "$RUNNER_TEMP/job-id"
           docker compose restart engine
           docker compose up -d --wait --wait-timeout 90
