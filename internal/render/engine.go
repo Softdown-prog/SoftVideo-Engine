@@ -30,7 +30,9 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
   name:=fmt.Sprintf("%06d.mp4",i)
   captionFile:=fmt.Sprintf("caption-%06d.txt",i)
   if c.Caption!=""{if err=os.WriteFile(filepath.Join(dir,captionFile),[]byte(c.Caption),0600);err!=nil{return err}}
-  args:=clipArgs(p,c,source,filepath.Join(dir,name),captionFile)
+  original:=false
+  if p.AudioMode=="original"{original,err=hasAudio(ctx,source);if err!=nil{return fmt.Errorf("clip %d audio: %w",i,err)}}
+  args:=clipArgs(p,c,source,filepath.Join(dir,name),captionFile,original)
   cmd:=exec.CommandContext(ctx,"ffmpeg",args...);cmd.Dir=dir
   if err=cmd.Run();err!=nil{return fmt.Errorf("clip %d: %w",i,err)}
   fmt.Fprintf(&list,"file '%s'\n",name)
@@ -39,6 +41,11 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
  if err=os.WriteFile(manifest,[]byte(list.String()),0600);err!=nil{return err}
  result:=filepath.Join(dir,"result.mp4")
  if err=exec.CommandContext(ctx,"ffmpeg","-nostdin","-v","error","-f","concat","-safe","1","-protocol_whitelist","file","-i",manifest,"-c","copy","-movflags","+faststart",result).Run();err!=nil{return err}
+ if p.SoundtrackID!=""{
+  mixed:=filepath.Join(dir,"mixed.mp4")
+  if err=e.mixSoundtrack(ctx,p,result,mixed);err!=nil{return fmt.Errorf("soundtrack: %w",err)}
+  result=mixed
+ }
  if err=ctx.Err();err!=nil{return err}
  return os.Rename(result,output)
 }

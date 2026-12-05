@@ -7,6 +7,10 @@ type Project struct {
  FPS int `json:"fps"`
  Background string `json:"background,omitempty"`
  Margin int `json:"margin,omitempty"`
+ AudioMode string `json:"audio_mode,omitempty"`
+ OriginalVolume int `json:"original_volume,omitempty"`
+ SoundtrackID string `json:"soundtrack_id,omitempty"`
+ SoundtrackVolume int `json:"soundtrack_volume,omitempty"`
  Clips []Clip `json:"clips"`
 }
 

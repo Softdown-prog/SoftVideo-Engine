@@ -9,7 +9,8 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Renderização MP4 H.264 local: [guia](docs/RENDER.md).
 - Fila persistente, status, cancelamento e download pela API local: [guia](docs/JOBS.md).
 - Molduras coloridas e textos por clipe: [guia](docs/STYLE.md).
-- Próximos passos: áudio, legendas temporizadas, transições, captura Playwright e MCP.
+- Som original, volume e trilha opcional: [guia](docs/AUDIO.md).
+- Próximos passos: legendas temporizadas, transições, captura Playwright e MCP.
 
 ## Desenvolvimento
 Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go run ./cmd/softvideo`.
@@ -17,4 +18,4 @@ Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go r
 ## Segurança
 API somente em loopback; não publicar sem autenticação, isolamento e quotas de disco. Não executar comandos arbitrários enviados por agentes. Não instalar nem publicar na VPS sem autorização específica.
 
-Projeto em desenvolvimento; a renderização inicial não inclui áudio.
+Projeto em desenvolvimento; áudio é opcional.
