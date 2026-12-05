@@ -1,0 +1,54 @@
+package mcp
+
+import (
+ "reflect"
+ "strings"
+
+ "github.com/Softdown-prog/SoftVideo-Engine/internal/timeline"
+)
+
+type schema map[string]any
+
+// Derive the structural schema from the same Go contract used by the REST API.
+// Semantic constraints remain enforced by timeline.Validate on every call.
+func schemaFor(t reflect.Type)schema{
+ switch t.Kind(){
+ case reflect.Struct:
+  props:=map[string]any{};required:=[]string{}
+  for i:=0;i<t.NumField();i++{
+   f:=t.Field(i);tag:=strings.Split(f.Tag.Get("json"),",")
+   if tag[0]==""||tag[0]=="-"{continue}
+   props[tag[0]]=schemaFor(f.Type)
+   optional:=false
+   for _,v:=range tag[1:]{if v=="omitempty"{optional=true}}
+   if !optional{required=append(required,tag[0])}
+  }
+  s:=schema{"type":"object","properties":props,"additionalProperties":false}
+  if len(required)>0{s["required"]=required}
+  return s
+ case reflect.Slice:return schema{"type":"array","items":schemaFor(t.Elem())}
+ case reflect.Int,reflect.Int64:return schema{"type":"integer"}
+ case reflect.String:return schema{"type":"string"}
+ default:panic("unsupported timeline schema type")
+ }
+}
+
+type projectArgs struct{Project timeline.Project `json:"project"`}
+type idArgs struct{ID string `json:"id"`}
+type Tool struct{
+ Name string `json:"name"`
+ Description string `json:"description"`
+ InputSchema schema `json:"inputSchema"`
+}
+func tools()[]Tool{
+ project:=schemaFor(reflect.TypeOf(projectArgs{}))
+ id:=schema{"type":"object","properties":map[string]any{"id":schema{"type":"string","pattern":"^[a-f0-9]{32}$"}},"required":[]string{"id"},"additionalProperties":false}
+ return []Tool{
+  {"health","Check local SoftVideo API availability.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
+  {"validate_project","Validate a v1 timeline without rendering. Time units are milliseconds; see project documentation for semantic limits.",project},
+  {"submit_render","Queue a render using imported media IDs and a validated v1 timeline.",project},
+  {"get_render","Get render status and project by job ID.",id},
+  {"cancel_render","Cancel a queued or running render by job ID.",id},
+  {"get_media","Read metadata of previously imported media by ID.",id},
+ }
+}

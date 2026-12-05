@@ -18,7 +18,8 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Detecção de preto, congelamento e silêncio: [guia](docs/QUALITY.md).
 - Mosaicos JPEG de até 12 quadros: [guia](docs/SHEET.md).
 - Prévias MP4 compactas: [guia](docs/PREVIEW.md).
-- Próximos passos: MCP, captura Playwright e Docker/Painel.
+- Ponte MCP local via stdio: [guia](docs/MCP.md).
+- Próximos passos: ferramentas MCP de revisão, autenticação, captura Playwright e Docker/Painel.
 
 ## Desenvolvimento
 Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go run ./cmd/softvideo`.
