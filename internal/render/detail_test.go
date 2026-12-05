@@ -43,11 +43,21 @@ func TestDetailRenderPixels(t *testing.T){
  nearest:=render("nearest",src,timeline.Clip{ScaleMode:timeline.ScaleNearest})
  cubic:=render("cubic",src,timeline.Clip{ScaleMode:timeline.ScaleBicubic})
  lanczos:=render("lanczos",src,timeline.Clip{ScaleMode:timeline.ScaleLanczos})
- sharp:=render("sharp",src,timeline.Clip{ScaleMode:timeline.ScaleBicubic,Sharpness:100})
  if at(nearest,64)-at(nearest,63)<120||at(nearest,64)-at(nearest,63)<=at(cubic,64)-at(cubic,63)+50{t.Fatal("nearest did not preserve abrupt edge")}
  if string(lanczos)==string(cubic){t.Fatal("scale modes produced identical frames")}
- // Unsharp should increase local edge slope for this smooth edge.
- if at(sharp,65)-at(sharp,62)<=at(cubic,65)-at(cubic,62){t.Fatal("sharpness did not enhance edge")}
+ // Test sharpening separately on a genuinely blurred edge at native size.
+ soft:=filepath.Join(dir,"soft.mp4")
+ if b,err:=exec.Command("ffmpeg","-v","error","-filter_threads","1","-f","lavfi","-i","color=0x303030:s=128x128:r=30:d=1,drawbox=x=64:y=0:w=64:h=128:c=0xd0d0d0:t=fill,gblur=sigma=1.5","-c:v","libx264","-crf","0","-threads","1",soft).CombinedOutput();err!=nil{t.Fatalf("%v %s",err,b)}
+ plain:=render("soft",soft,timeline.Clip{})
+ sharp:=render("sharp",soft,timeline.Clip{Sharpness:100})
+ edgeEnergy:=func(b []byte)int{
+  sum:=0
+  for x:=48;x<80;x++{d:=at(b,x+1)-at(b,x);sum+=d*d}
+  return sum
+ }
+ // Aggregate the gradient over the edge rather than assuming sharpening
+ // increases a particular pixel pair after lossy H.264 encoding.
+ if edgeEnergy(sharp)*100<edgeEnergy(plain)*110{t.Fatalf("sharpness did not enhance edge energy: %d vs %d",edgeEnergy(sharp),edgeEnergy(plain))}
  noise:=filepath.Join(dir,"noise.mp4")
  if b,err:=exec.Command("ffmpeg","-v","error","-f","lavfi","-i","color=gray:s=128x128:r=30:d=1,noise=alls=24:allf=u:all_seed=42","-c:v","libx264","-crf","0","-threads","1",noise).CombinedOutput();err!=nil{t.Fatalf("%v %s",err,b)}
  original:=render("noisy",noise,timeline.Clip{})
