@@ -32,3 +32,9 @@ func TestTimedCaptionRender(t *testing.T){
   if (bright(tc.frame,0,160)>40)!=tc.top||(bright(tc.frame,160,320)>40)!=tc.bottom{t.Fatalf("incorrect caption at frame %d: top=%d bottom=%d",tc.frame,bright(tc.frame,0,160),bright(tc.frame,160,320))}
  }
 }
+
+func TestBottomCaptionExpression(t *testing.T){
+ p:=timeline.Project{Width:180,Height:320}
+ f:=captionFilter(p,"bottom",16,"caption-000000.txt")
+ if !strings.Contains(f,"y='max(0,h-th-h*0.05)'"){t.Fatalf("bottom expression must protect filter separator: %s",f)}
+}

@@ -22,7 +22,7 @@ func writeTimedCaptions(dir,base string,c timeline.Clip)error{
 
 func captionFilter(p timeline.Project,position string,size int,filename string)string{
  if size==0{size=max(1,min(p.Width,p.Height)/16)}
- y:="max(0,h-th-h*0.05)"
+ y:="\'max(0,h-th-h*0.05)\'"
  if position=="top"{y="h*0.05"}
  // Only generated filenames and validated numeric fields enter the filter.
  return fmt.Sprintf(",drawtext=font=DejaVu Sans:textfile=%s:expansion=none:fontcolor=white:fontsize=%d:box=1:boxcolor=black@0.65:boxborderw=4:x=(w-tw)/2:y=%s",filepath.Base(filename),size,y)
