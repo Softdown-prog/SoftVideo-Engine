@@ -22,5 +22,5 @@ func validateCrossfade(p Project) error {
  for i,c:=range p.Clips{
   if c.DurationMS*int64(p.FPS)%1000!=0||c.CrossfadeMS*int64(p.FPS)%1000!=0{return fmt.Errorf("crossfade timeline must align to whole frames at clip %d",i)}
  }
- return nil
+ return validateTransitionBudget(p)
 }

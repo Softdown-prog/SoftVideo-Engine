@@ -47,6 +47,9 @@ func TestTransitionCatalogRender(t *testing.T){
      if (name=="fadeblack"&&v[0]<=65&&v[1]<=65&&v[2]<=65)||(name=="fadewhite"&&v[0]>=190&&v[1]>=190&&v[2]>=190){neutral++}
     }
     if neutral<2{t.Fatal("neutral color missing inside overlap",neutral)}
+   case "radial","circleopen","circleclose","zoomin","hblur":
+    // Endpoints and duration checked here; patterned midpoint comparisons
+    // live in TestAdvancedTransitionPatterns.
    default:
     // Wipes and slides have spatially distinct red and blue regions.
     var nr,nb int

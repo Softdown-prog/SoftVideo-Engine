@@ -12,7 +12,7 @@ func TestTransitionKinds(t *testing.T){
   filter,err:=p.Clips[1].TransitionKind.XFadeName()
   if err!=nil||filter==""||(name!=""&&filter!=name){t.Fatal(name,filter,err)}
  }
- if len(seen)!=12{t.Fatal("expected 11 effects and legacy default")}
+ if len(seen)!=17{t.Fatal("expected 16 effects and legacy default")}
  for _,bad:=range []TransitionKind{"custom","fade:duration=99","wipeleft;null","Fade"}{
   p.Clips[1].TransitionKind=bad
   if Validate(p)==nil{t.Fatal("accepted",bad)}
