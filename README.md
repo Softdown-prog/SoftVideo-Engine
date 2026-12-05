@@ -36,6 +36,7 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Molduras com margens independentes, bordas e alinhamento: [guia](docs/FRAME_LAYOUT.md).
 - Fundos em gradiente e desfoque animado: [guia](docs/BACKGROUNDS.md).
 - Logos PNG transparentes e marcas d'água: [guia](docs/OVERLAYS.md).
+- Templates de divulgação vertical e quadrado via REST/MCP: [guia](docs/LAYOUT_TEMPLATES.md).
 - Segunda etapa de edição avançada: [roadmap](docs/ADVANCED_EDITING.md).
 - Pendências: deploy somente mediante autorização, quotas, isolamento adicional, validação nos jogos e interoperabilidade MCP.
 

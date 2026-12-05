@@ -19,6 +19,8 @@ type Project struct {
  BorderColor string `json:"border_color,omitempty"`
  AlignX FrameAlignX `json:"align_x,omitempty"`
  AlignY FrameAlignY `json:"align_y,omitempty"`
+ CaptionTopInset CaptionInset `json:"caption_top_inset,omitempty"`
+ CaptionBottomInset CaptionInset `json:"caption_bottom_inset,omitempty"`
  AudioMode string `json:"audio_mode,omitempty"`
  OriginalVolume int `json:"original_volume,omitempty"`
  SoundtrackID string `json:"soundtrack_id,omitempty"`

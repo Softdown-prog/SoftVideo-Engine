@@ -42,6 +42,9 @@ func(c *Client)call(ctx context.Context,name string,raw json.RawMessage)ToolResu
  case "health":
   if err:=decode(raw,&struct{}{});err!=nil{return bad(err)}
   s,e:=c.request(ctx,"GET","/health",nil);return result(s,e)
+ case "get_layout_templates":
+  if err:=decode(raw,&struct{}{});err!=nil{return bad(err)}
+  s,e:=c.request(ctx,"GET","/v1/presets/layout",nil);return result(s,e)
  case "get_transition_presets":
   if err:=decode(raw,&struct{}{});err!=nil{return bad(err)}
   s,e:=c.request(ctx,"GET","/v1/presets/transition",nil);return result(s,e)

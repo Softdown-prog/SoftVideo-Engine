@@ -31,6 +31,7 @@ func schemaFor(t reflect.Type)schema{
   return s
  case reflect.Slice:return schema{"type":"array","items":schemaFor(t.Elem())}
  case reflect.Int,reflect.Int64:
+  if t==reflect.TypeOf(timeline.CaptionInset(0)){return schema{"type":"integer","minimum":0,"maximum":timeline.MaxCaptionInset,"description":"Caption inset in pixels; 0 keeps legacy five percent."}}
   if t==reflect.TypeOf(timeline.OverlayOpacity(0)){return schema{"type":"integer","minimum":0,"maximum":100,"description":"0 or omitted uses full opacity."}}
   if s,ok:=colorSchema(t);ok{return s}
   return schema{"type":"integer"}
@@ -55,6 +56,7 @@ func tools()[]Tool{
  id:=schema{"type":"object","properties":map[string]any{"id":schema{"type":"string","pattern":"^[a-f0-9]{32}$"}},"required":[]string{"id"},"additionalProperties":false}
  return append([]Tool{
   {"health","Check local SoftVideo API availability.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
+  {"get_layout_templates","List game promotion layout templates with editable project settings, title and CTA hints and advisory safe areas.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"get_transition_presets","List suggested transition durations and audio gain curves. Copy fields into the incoming clip; validate frame alignment.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"get_image_presets","List image presets. Copy the returned settings into a clip and adjust values before validating; no automatic effects.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"validate_project","Validate a v1 timeline without rendering. Time units are milliseconds; see project documentation for semantic limits.",project},

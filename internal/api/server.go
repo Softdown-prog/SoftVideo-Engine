@@ -22,6 +22,7 @@ func NewWithJobs(store *media.Store,q *jobs.Queue) http.Handler {
  mux.HandleFunc("POST /v1/projects/validate",validate)
  registerImagePresets(mux)
  registerTransitionPresets(mux)
+ registerLayoutTemplates(mux)
  if store!=nil {registerMedia(mux,store)}
  if q!=nil {registerJobs(mux,q);registerReview(mux,q)}
  return mux
