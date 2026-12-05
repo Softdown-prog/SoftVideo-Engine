@@ -21,7 +21,8 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Ponte MCP local via stdio: [guia](docs/MCP.md).
 - MCP com imagens JPEG de quadros/mosaicos e análise de qualidade: [guia](docs/MCP.md).
 - Autenticação por token e acesso REST HTTPS configurável: [guia](docs/SECURITY.md).
-- Próximos passos: interoperabilidade MCP, captura Playwright, isolamento, quotas e Docker/Painel.
+- Teste de ponta a ponta MCP + API HTTPS + FFmpeg: [guia](docs/INTEGRATION.md).
+- Próximos passos: captura Playwright, interoperabilidade com clientes MCP independentes, isolamento, quotas e Docker/Painel.
 
 ## Desenvolvimento
 Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go run ./cmd/softvideo`.
