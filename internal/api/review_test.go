@@ -3,6 +3,7 @@ package api
 import (
  "bytes"
  "context"
+ "encoding/json"
  "image/jpeg"
  "net/http/httptest"
  "os/exec"
@@ -10,6 +11,7 @@ import (
  "time"
 
  "github.com/Softdown-prog/SoftVideo-Engine/internal/jobs"
+ "github.com/Softdown-prog/SoftVideo-Engine/internal/review"
  "github.com/Softdown-prog/SoftVideo-Engine/internal/timeline"
 )
 
@@ -26,6 +28,12 @@ func TestReviewAPI(t *testing.T){
  deadline:=time.Now().Add(5*time.Second)
  for time.Now().Before(deadline){j,err=q.Get(j.ID);if err!=nil{t.Fatal(err)};if j.Status==jobs.Succeeded{break};time.Sleep(10*time.Millisecond)}
  if j.Status!=jobs.Succeeded{t.Fatal(j.Status)}
+ quality:="/v1/jobs/"+j.ID+"/quality"
+ qw:=request(quality)
+ var report review.QualityReport
+ if qw.Code!=200||json.Unmarshal(qw.Body.Bytes(),&report)!=nil||report.HasAudio||report.ScannedMS!=1000{t.Fatal(qw.Code,qw.Body.String())}
+ if qw=request(quality+"?path=other");qw.Code!=400{t.Fatal(qw.Code)}
+ if qw=request("/v1/jobs/unknown/quality");qw.Code!=404{t.Fatal(qw.Code)}
  path:="/v1/jobs/"+j.ID+"/frame"
  w:=request(path+"?at_ms=500&max_edge=160")
  if w.Code!=200||w.Header().Get("Content-Type")!="image/jpeg"{t.Fatal(w.Code,w.Body.String())}

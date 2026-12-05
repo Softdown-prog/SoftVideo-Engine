@@ -9,4 +9,4 @@
 7. Captura: Playwright isolado, roteiros e capturas de jogos.
 8. Docker e integração com Painel: limites configuráveis, observabilidade e recuperação.
 
-Cada etapa requer testes e documentação. Fases 1–3 implementadas; fase 4 inicial implementada (molduras, texto, áudio, fades, dissolução, movimento e legendas temporizadas); fase 5 em andamento (extração de quadros). A aprovação do CI é registrada por commit.
+Cada etapa requer testes e documentação. Fases 1–3 implementadas; fase 4 inicial implementada (molduras, texto, áudio, fades, dissolução, movimento e legendas temporizadas); fase 5 em andamento (extração de quadros e análise de qualidade). A aprovação do CI é registrada por commit.
