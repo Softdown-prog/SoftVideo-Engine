@@ -29,6 +29,11 @@ func(b *boundedBuffer)Write(p []byte)(int,error){
 func(e *Extractor)Frame(ctx context.Context,path string,atMS int64,maxEdge int)([]byte,error){
  if atMS<0||atMS>3600000||maxEdge<64||maxEdge>640{return nil,ErrInvalid}
  select{case e.slot<-struct{}{}:defer func(){<-e.slot}();default:return nil,ErrBusy}
+ return extractFrame(ctx,path,atMS,maxEdge)
+}
+
+// extractFrame assumes the caller holds the shared review slot.
+func extractFrame(ctx context.Context,path string,atMS int64,maxEdge int)([]byte,error){
  ctx,cancel:=context.WithTimeout(ctx,20*time.Second);defer cancel()
  filter:=fmt.Sprintf("scale=%d:%d:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1",maxEdge,maxEdge)
  cmd:=exec.CommandContext(ctx,"ffmpeg","-nostdin","-v","error","-threads","1","-filter_threads","1","-protocol_whitelist","file","-format_whitelist","mov,mp4,m4a,3gp,3g2,mj2","-ss",fmt.Sprintf("%.3f",float64(atMS)/1000),"-i",path,"-map","0:v:0","-an","-sn","-dn","-frames:v","1","-vf",filter,"-c:v","mjpeg","-threads","1","-q:v","3","-f","image2pipe","pipe:1")

@@ -34,6 +34,12 @@ func TestReviewAPI(t *testing.T){
  if qw.Code!=200||json.Unmarshal(qw.Body.Bytes(),&report)!=nil||report.HasAudio||report.ScannedMS!=1000{t.Fatal(qw.Code,qw.Body.String())}
  if qw=request(quality+"?path=other");qw.Code!=400{t.Fatal(qw.Code)}
  if qw=request("/v1/jobs/unknown/quality");qw.Code!=404{t.Fatal(qw.Code)}
+ sheet:="/v1/jobs/"+j.ID+"/sheet"
+ sw:=request(sheet+"?at_ms=100,500&max_edge=128&columns=2")
+ if sw.Code!=200||sw.Header().Get("Content-Type")!="image/jpeg"||sw.Header().Get("X-Frame-Timestamps-MS")!="100,500"{t.Fatal(sw.Code,sw.Body.String())}
+ sc,err:=jpeg.DecodeConfig(bytes.NewReader(sw.Body.Bytes()));if err!=nil||sc.Width!=256||sc.Height!=128{t.Fatal(sc,err)}
+ for _,tc:=range []struct{query string;code int}{{"",400},{"?at_ms=500,100",400},{"?at_ms=100,500&columns=4",400},{"?at_ms=100,500&max_edge=321",400},{"?at_ms=100,2000",422}}{if sw=request(sheet+tc.query);sw.Code!=tc.code{t.Errorf("sheet %s: got %d want %d",tc.query,sw.Code,tc.code)}}
+ if sw=request("/v1/jobs/unknown/sheet?at_ms=0,100");sw.Code!=404{t.Fatal(sw.Code)}
  path:="/v1/jobs/"+j.ID+"/frame"
  w:=request(path+"?at_ms=500&max_edge=160")
  if w.Code!=200||w.Header().Get("Content-Type")!="image/jpeg"{t.Fatal(w.Code,w.Body.String())}

@@ -16,7 +16,8 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Legendas temporizadas por clipe: [guia](docs/CAPTIONS.md).
 - Revisão por quadros JPEG de renders concluídos: [guia](docs/REVIEW.md).
 - Detecção de preto, congelamento e silêncio: [guia](docs/QUALITY.md).
-- Próximos passos: prévias, captura Playwright e MCP.
+- Mosaicos JPEG de até 12 quadros: [guia](docs/SHEET.md).
+- Próximos passos: prévia MP4, captura Playwright e MCP.
 
 ## Desenvolvimento
 Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go run ./cmd/softvideo`.
