@@ -77,7 +77,7 @@ func TestIntegratedMCP(t *testing.T){
  if !bytes.Contains(init,[]byte(ProtocolVersion)){t.Fatal("protocol mismatch")}
  if err=enc.Encode(map[string]string{"jsonrpc":"2.0","method":"notifications/initialized"});err!=nil{t.Fatal(err)}
  var listed struct{Tools []Tool `json:"tools"`}
- if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=10{t.Fatal("unexpected tool registry",err)}
+ if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=11{t.Fatal("unexpected tool registry",err)}
  call:=func(name string,args any)ToolResult{
   t.Helper()
   var r ToolResult
@@ -114,8 +114,13 @@ func TestIntegratedMCP(t *testing.T){
  }
  var quality review.QualityReport
  if err=json.Unmarshal([]byte(call("get_quality",idArgs{ID:id}).Content[0].Text),&quality);err!=nil||!quality.HasAudio||quality.ScannedMS<900||quality.ScannedMS>1100{t.Fatal(quality,err)}
+ var metrics review.ImageMetricsReport
+ if err=json.Unmarshal([]byte(call("get_image_metrics",map[string]any{"id":id,"at_ms":[]int{0,500}}).Content[0].Text),&metrics);err!=nil||metrics.Version!=1||len(metrics.Samples)!=2||metrics.Samples[1].AtMS!=500{t.Fatal(metrics,err)}
  readonly,err:=NewConfiguredClient(server.URL,readToken);if err!=nil{t.Fatal(err)}
  readonly.http.Transport=httpClient.Transport
+ if r:=readonly.call(ctx,"get_image_metrics",json.RawMessage(`{"id":"`+id+`","at_ms":[0]}`));r.IsError{t.Fatal("read token cannot read metrics")}
+ if r:=readonly.call(ctx,"get_image_metrics",json.RawMessage(`{"id":"`+id+`","at_ms":[null]}`));!r.IsError{t.Fatal("null timestamp accepted")}
+ request("GET","/v1/jobs/"+id+"/image-metrics?at_ms=0,0",readToken,nil,400)
  if r:=readonly.call(ctx,"get_image_presets",nil);r.IsError{t.Fatal("read token cannot read catalog")}
  if r:=readonly.call(ctx,"get_image_presets",json.RawMessage(`{"url":"https://example.com"}`));!r.IsError{t.Fatal("unexpected catalog arguments accepted")}
  if r:=readonly.call(ctx,"get_render",json.RawMessage(`{"id":"`+id+`"}`));r.IsError{t.Fatal("read token cannot read")}

@@ -6,7 +6,7 @@ Inicie a API SoftVideo Engine (go run ./cmd/softvideo) e compile a ponte com go 
 {"mcpServers":{"softvideo":{"command":"/caminho/softvideo-mcp","args":[]}}}
 ```
 
-A ponte negocia explicitamente a revisão MCP 2025-06-18, usa JSON-RPC delimitado por linhas e implementa initialize, notifications/initialized, ping, tools/list e tools/call. O cliente precisa aceitar essa revisão. Ferramentas: health, validate_project, submit_render, get_render, cancel_render, get_media, get_frame, get_sheet, get_quality, get_image_presets. Projetos usam o mesmo contrato Go v1, validação semântica e fila REST. Os resultados JSON da API são devolvidos como conteúdo textual MCP; erros de execução usam isError.
+A ponte negocia explicitamente a revisão MCP 2025-06-18, usa JSON-RPC delimitado por linhas e implementa initialize, notifications/initialized, ping, tools/list e tools/call. O cliente precisa aceitar essa revisão. Ferramentas: health, validate_project, submit_render, get_render, cancel_render, get_media, get_frame, get_sheet, get_quality, get_image_presets, get_image_metrics. Projetos usam o mesmo contrato Go v1, validação semântica e fila REST. Os resultados JSON da API são devolvidos como conteúdo textual MCP; erros de execução usam isError.
 
 A ponte não executa FFmpeg diretamente, não cria uma segunda fila, não aceita URLs, caminhos ou comandos arbitrários. Destino padrão 127.0.0.1:8080 ou origem HTTPS configurada pelo operador (veja SECURITY.md), sem proxy de ambiente ou redirecionamentos HTTP, timeout de 10 segundos para operações comuns e de 25/65/100 segundos para quadro/mosaico/qualidade, limite de 2 MiB por mensagem de entrada e retorno bruto da API e processamento sequencial. IDs de consulta devem ser 32 dígitos hexadecimais minúsculos. Mídia deve ser importada pela REST previamente.
 
@@ -19,3 +19,7 @@ get_frame aceita id, at_ms obrigatório (inclusive zero), max_edge opcional de 6
 ## Fase 9D — presets de imagem
 
 get_image_presets recebe argumentos vazios e consulta o catálogo REST; copie settings para um clipe e ajuste antes de enviar. Veja IMAGE_PRESETS.md. Não cria jobs.
+
+## Fase 9E — métricas de imagem
+
+get_image_metrics aceita id e at_ms (1–8 tempos crescentes), retorna JSON de luma, contraste e gradiente. Timeout MCP 65 s. Veja IMAGE_METRICS.md; compare renders equivalentes, sem score universal.

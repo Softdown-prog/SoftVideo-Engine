@@ -11,6 +11,7 @@ func reviewTools()[]Tool{
  return []Tool{
   {"get_frame","Return a JPEG image from a completed render at the requested time in milliseconds.",object(map[string]any{"at_ms":integerRange(0,3600000),"max_edge":integerRange(64,640)},"at_ms")},
   {"get_sheet","Return a JPEG contact sheet in row-major order. Supply 2 to 12 strictly increasing timestamps in milliseconds.",object(map[string]any{"at_ms":schema{"type":"array","minItems":2,"maxItems":12,"items":integerRange(0,3600000)},"max_edge":integerRange(64,320),"columns":integerRange(1,4)},"at_ms")},
+  {"get_image_metrics","Measure sampled render luminance, contrast and edge gradients. Use matching timestamps and dimensions for comparisons; no universal quality score.",object(map[string]any{"at_ms":schema{"type":"array","minItems":1,"maxItems":8,"items":integerRange(0,3600000)}},"at_ms")},
   {"get_quality","Detect possible black, frozen or silent intervals in the first 120 seconds of a completed render. Flags are not automatic judgments.",object(map[string]any{})},
  }
 }

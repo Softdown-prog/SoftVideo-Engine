@@ -60,6 +60,7 @@ func(c *Client)call(ctx context.Context,name string,raw json.RawMessage)ToolResu
   if name=="cancel_render"{method="POST";path+="/cancel"}
   if name=="get_media"{path="/v1/media/"+a.ID}
   s,e:=c.request(ctx,method,path,nil);return result(s,e)
+ case "get_image_metrics":return c.callImageMetrics(ctx,raw)
  case "get_frame","get_sheet","get_quality":return c.callReview(ctx,name,raw)
  default:return bad(errors.New("unknown tool"))
  }

@@ -12,6 +12,7 @@ import (
 func registerReview(mux *http.ServeMux,q *jobs.Queue){
  extractor:=review.New()
  registerQuality(mux,q,extractor)
+ registerImageMetrics(mux,q,extractor)
  registerSheet(mux,q,extractor)
  registerPreview(mux,q,extractor)
  mux.HandleFunc("GET /v1/jobs/{id}/frame",func(w http.ResponseWriter,r *http.Request){
