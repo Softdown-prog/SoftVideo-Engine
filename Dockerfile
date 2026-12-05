@@ -9,6 +9,9 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/softvideo ./cmd/so
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/softvideo-health ./cmd/softvideo-health
 
 FROM ubuntu:24.04
+ARG SOFTVIDEO_SOURCE_SHA=local
+LABEL org.opencontainers.image.source="https://github.com/Softdown-prog/SoftVideo-Engine" \
+      org.opencontainers.image.revision="$SOFTVIDEO_SOURCE_SHA"
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core ca-certificates && \
     rm -rf /var/lib/apt/lists/* && \
     groupadd -g 10001 softvideo && useradd -u 10001 -g 10001 -M -s /usr/sbin/nologin softvideo && \

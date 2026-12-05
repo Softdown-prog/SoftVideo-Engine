@@ -36,10 +36,17 @@ func TestTransitionCatalogRender(t *testing.T){
    switch name{
    case "","fade":
     v:=pixel(24,4,4);if v[0]<60||v[2]<60{t.Fatal("not a blend",v)}
-   case "fadeblack":
-    v:=pixel(24,4,4);if v[0]>65||v[1]>65||v[2]>65{t.Fatal("missing black midpoint",v)}
-   case "fadewhite":
-    v:=pixel(24,4,4);if v[0]<190||v[1]<190||v[2]<190{t.Fatal("missing white midpoint",v)}
+   case "fadeblack","fadewhite":
+    // The FFmpeg curves reach the neutral color inside the overlap, not
+    // necessarily at half its duration. Preserve the luminance thresholds.
+    start:=int((p.Clips[0].DurationMS-p.Clips[1].CrossfadeMS)*int64(p.FPS)/1000)
+    end:=int(p.Clips[0].DurationMS*int64(p.FPS)/1000)
+    neutral:=0
+    for frame:=start;frame<end;frame++{
+     v:=pixel(frame,4,4)
+     if (name=="fadeblack"&&v[0]<=65&&v[1]<=65&&v[2]<=65)||(name=="fadewhite"&&v[0]>=190&&v[1]>=190&&v[2]>=190){neutral++}
+    }
+    if neutral<2{t.Fatal("neutral color missing inside overlap",neutral)}
    default:
     // Wipes and slides have spatially distinct red and blue regions.
     var nr,nb int

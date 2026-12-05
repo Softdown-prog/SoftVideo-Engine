@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for validated SoftVideo Engine images every fifteen minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=15min
+Unit=softvideo-engine-update.service
+
+[Install]
+WantedBy=timers.target

@@ -26,6 +26,7 @@ type Queue struct {
  activeID string
  activeCancel context.CancelFunc
  closed bool
+ deployHoldUntil time.Time
 }
 
 func New(root string,r Renderer)(*Queue,error){
@@ -53,7 +54,7 @@ func(q *Queue) Submit(p timeline.Project)(Job,error){
  if err:=timeline.Validate(p);err!=nil{return Job{},fmt.Errorf("%w: %v",ErrInvalid,err)}
  p=p.Clone()
  q.mu.Lock();defer q.mu.Unlock()
- if q.closed{return Job{},ErrClosed}
+ if q.closed || q.now().Before(q.deployHoldUntil){return Job{},ErrClosed}
  active:=0
  for _,j:=range q.jobs{if j.Status==Queued||j.Status==Running{active++}}
  if active>=16||len(q.jobs)>=128{return Job{},ErrFull}

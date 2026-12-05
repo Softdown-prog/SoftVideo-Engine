@@ -19,3 +19,18 @@ Para captura operacional, montar somente o roteiro e um diretório de saída com
 ## Verificação e limitações
 
 O job Docker do CI testa falha de inicialização sem token, build do Compose, healthcheck, upload, render com legenda, download, JPEG, prévia e recuperação após reiniciar o container preservando volume. Também constrói e testa o container de captura. Não é benchmark da VPS. As bases são tags de versão (não digests), a dependência Playwright é fixada sem lockfile e ainda não há quotas de disco, limpeza automática de histórico, autenticação multiusuário ou transporte MCP HTTP remoto. Não há deploy automático. O Dot deve confirmar os testes, o espaço, as permissões e as regras de acesso antes de iniciar o serviço real.
+
+## Deploy contínuo privado: contrato de admissão
+
+A publicação GHCR só roda após Go, captura e Docker aprovarem a mesma revisão
+da main. A imagem é a mesma usada no smoke test, marcada com o SHA de origem.
+A tag serve para descoberta; a VPS deve registrar e instalar o digest imutável.
+
+Uma atualização de um engine rodando deve obter `POST /v1/operations/deploy-drain`
+com o token de controle, sem corpo. O endpoint só existe com
+`SOFTVIDEO_DEPLOY_DRAIN=1` e autenticação ativa. Resposta 409 significa adiar
+a troca, não interromper o job. Resposta 200 bloqueia novas submissões por
+90 segundos; a versão anterior deve ser parada dentro desse prazo.
+Use o mesmo volume de mídias/jobs e a mesma porta loopback. Não apague o volume.
+Valide a saúde autenticada e restaure o digest anterior se a candidata falhar.
+Não use o mecanismo do CH Blender para gerenciar este serviço.

@@ -2,6 +2,7 @@ name: SoftVideo Engine CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -51,7 +52,7 @@ jobs:
           echo "SOFTVIDEO_HOST_PORT=18080" >> "$GITHUB_ENV"
       - name: Build and smoke-test engine image
         run: |
-          docker compose build
+          docker compose build --build-arg "SOFTVIDEO_SOURCE_SHA=$GITHUB_SHA"
           if docker run --rm softvideo-engine:local; then
             echo "Expected missing-token startup failure"
             exit 1
@@ -71,3 +72,48 @@ jobs:
         run: |
           docker build -f capture/Dockerfile -t softvideo-capture:ci .
           docker run --rm --init --shm-size=256m --entrypoint node softvideo-capture:ci --test
+
+      - name: Export exactly the tested engine image
+        if: github.repository == 'Softdown-prog/SoftVideo-Engine' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          set -euo pipefail
+          docker save --output "$RUNNER_TEMP/softvideo-tested-image.tar" softvideo-engine:local
+          chmod 0600 "$RUNNER_TEMP/softvideo-tested-image.tar"
+      - name: Keep tested image for the gated publication job
+        if: github.repository == 'Softdown-prog/SoftVideo-Engine' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: softvideo-tested-image
+          path: ${{ runner.temp }}/softvideo-tested-image.tar
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+  publish-engine:
+    if: github.repository == 'Softdown-prog/SoftVideo-Engine' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: [go, capture, docker]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: softvideo-tested-image
+          path: ${{ runner.temp }}/softvideo-release
+      - name: Publish only the image that passed CI
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENGINE_IMAGE: ghcr.io/softdown-prog/softvideo-engine
+        run: |
+          set -euo pipefail
+          docker load --input "$RUNNER_TEMP/softvideo-release/softvideo-tested-image.tar"
+          tag="$ENGINE_IMAGE:sha-$GITHUB_SHA"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker tag softvideo-engine:local "$tag"
+          docker push "$tag" | tee "$RUNNER_TEMP/softvideo-release/push.log"
+          digest=$(sed -nE 's/.*digest: (sha256:[a-f0-9]{64}) size:.*/\1/p' "$RUNNER_TEMP/softvideo-release/push.log")
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          docker manifest inspect "$ENGINE_IMAGE@$digest" >/dev/null
+          printf 'Imagem testada: %s@%s (%s)\n' "$ENGINE_IMAGE" "$digest" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
