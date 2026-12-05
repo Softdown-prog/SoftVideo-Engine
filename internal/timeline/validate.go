@@ -20,5 +20,6 @@ func Validate(p Project) error {
   duration += c.DurationMS
  }
  if err:=validateStyle(p);err!=nil{return err}
- return validateAudio(p)
+ if err:=validateAudio(p);err!=nil{return err}
+ return validateTransitions(p)
 }

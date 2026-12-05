@@ -10,7 +10,8 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Fila persistente, status, cancelamento e download pela API local: [guia](docs/JOBS.md).
 - Molduras coloridas e textos por clipe: [guia](docs/STYLE.md).
 - Som original, volume e trilha opcional: [guia](docs/AUDIO.md).
-- Próximos passos: legendas temporizadas, transições, captura Playwright e MCP.
+- Fade-in, fade-out e passagem por preto: [guia](docs/TRANSITIONS.md).
+- Próximos passos: dissolução cruzada, legendas temporizadas, zoom, captura Playwright e MCP.
 
 ## Desenvolvimento
 Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go run ./cmd/softvideo`.

@@ -26,7 +26,7 @@ func gain(percent,defaultPercent int)string{
 
 // All intermediate clips use the same AAC layout. Silent clips receive an
 // explicit silence stream so concatenation cannot drop later audio.
-func clipAudio(p timeline.Project,original bool)(inputs,outputs []string){
+func clipAudio(p timeline.Project,c timeline.Clip,original bool)(inputs,outputs []string){
  if !p.HasAudio(){return nil,[]string{"-an"}}
  stream:="0:a:0"
  volume:=gain(p.OriginalVolume,100)
@@ -34,7 +34,7 @@ func clipAudio(p timeline.Project,original bool)(inputs,outputs []string){
   inputs=[]string{"-f","lavfi","-i","anullsrc=r=48000:cl=stereo"}
   stream="1:a:0";volume="1.00"
  }
- outputs=[]string{"-map",stream,"-af","aresample=48000,volume="+volume+",apad","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-shortest"}
+ outputs=[]string{"-map",stream,"-af","aresample=48000,volume="+volume+",apad"+fadeFilters(c,true),"-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-shortest"}
  return
 }
 
