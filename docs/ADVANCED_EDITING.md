@@ -32,7 +32,7 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 - [x] 12A: catálogo de fontes instaladas/licenciadas, cor, contorno, sombra, fundo e alinhamento. Implementado em TYPOGRAPHY.md; aprovação do CI registrada por commit.
 - [x] 12B: modo seguro conservador, quebra de linhas, três regiões e rejeição de textos fora do orçamento. Ver CAPTION_BATCH.md.
 - [ ] 12C: implementados fades de texto, cor individual por cue (palavra isolada) e parser SRT/VTT simples. Ver CAPTION_BATCH.md. Realce de palavra dentro da frase e animações de movimento ainda pendentes.
-- [ ] 12D: transcrição automática opcional em módulo independente; avaliar consumo antes de escolher modelo.
+- [ ] 12D: módulo experimental local de transcrição e testes sem modelo implementados (TRANSCRIPTION.md); benchmark, inferência real e escolha definitiva pendentes.
 
 ## 13 — movimento e áudio
 
