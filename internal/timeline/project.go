@@ -5,6 +5,8 @@ type Project struct {
  Width int `json:"width"`
  Height int `json:"height"`
  FPS int `json:"fps"`
+ Background string `json:"background,omitempty"`
+ Margin int `json:"margin,omitempty"`
  Clips []Clip `json:"clips"`
 }
 
@@ -12,4 +14,7 @@ type Clip struct {
  MediaID string `json:"media_id"`
  StartMS int64 `json:"start_ms"`
  DurationMS int64 `json:"duration_ms"`
+ Caption string `json:"caption,omitempty"`
+ CaptionPosition string `json:"caption_position,omitempty"`
+ CaptionSize int `json:"caption_size,omitempty"`
 }

@@ -20,14 +20,19 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
  if err:=timeline.Validate(p);err!=nil{return err}
  if e.Sources==nil{return errors.New("missing media store")}
  ctx,cancel:=context.WithTimeout(ctx,2*time.Hour);defer cancel()
+ output,err:=filepath.Abs(output);if err!=nil{return err}
  dir,err:=os.MkdirTemp(filepath.Dir(output),".render-");if err!=nil{return err}
  defer os.RemoveAll(dir)
  var list strings.Builder
  for i,c:=range p.Clips{
   source,err:=e.Sources.Source(c.MediaID);if err!=nil{return err}
+  source,err=filepath.Abs(source);if err!=nil{return err}
   name:=fmt.Sprintf("%06d.mp4",i)
-  args:=clipArgs(p,c,source,filepath.Join(dir,name))
-  if err=exec.CommandContext(ctx,"ffmpeg",args...).Run();err!=nil{return fmt.Errorf("clip %d: %w",i,err)}
+  captionFile:=fmt.Sprintf("caption-%06d.txt",i)
+  if c.Caption!=""{if err=os.WriteFile(filepath.Join(dir,captionFile),[]byte(c.Caption),0600);err!=nil{return err}}
+  args:=clipArgs(p,c,source,filepath.Join(dir,name),captionFile)
+  cmd:=exec.CommandContext(ctx,"ffmpeg",args...);cmd.Dir=dir
+  if err=cmd.Run();err!=nil{return fmt.Errorf("clip %d: %w",i,err)}
   fmt.Fprintf(&list,"file '%s'\n",name)
  }
  manifest:=filepath.Join(dir,"list.txt")
