@@ -2,6 +2,7 @@ package timeline
 
 type Project struct {
  Version int `json:"version"`
+ EncodingProfile EncodingProfile `json:"encoding_profile,omitempty"`
  Width int `json:"width"`
  Height int `json:"height"`
  FPS int `json:"fps"`

@@ -8,7 +8,7 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 
 ## 9 — qualidade de imagem e codificação
 
-- [ ] 9A: perfis de codificação (econômico, padrão, alta qualidade), CRF e preset controlados; comportamento legado intacto, inclusive composição com transições.
+- [x] 9A: perfis de codificação (econômico, padrão, alta qualidade), CRF e preset controlados; comportamento legado intacto, inclusive composição com transições. Implementado em ENCODING.md; aprovação do CI registrada por commit.
 - [ ] 9B: ajustes de brilho, contraste, saturação e gamma por clipe; filtros antes de molduras e legendas; testes de luminância e cor.
 - [ ] 9C: nitidez moderada, redução de ruído e métodos de escala (bicúbico, Lanczos, vizinho mais próximo para pixel art); comparar resultados sem prometer recuperar detalhes perdidos.
 - [ ] 9D: presets neutro, gameplay/pixel art, vídeo real e cinematográfico; permitir ajustes controlados, não aplicar automaticamente.

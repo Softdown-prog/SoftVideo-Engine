@@ -56,7 +56,8 @@ func renderCrossfade(ctx context.Context,p timeline.Project,dir,output string)er
   total+=c.DurationMS-c.CrossfadeMS
  }
  graph,video,audio:=crossfadeGraph(p)
- args=append(args,"-filter_complex",graph,"-map","["+video+"]","-c:v","libx264","-threads","2","-preset","veryfast","-crf","23","-pix_fmt","yuv420p")
+ args=append(args,"-filter_complex",graph,"-map","["+video+"]")
+ args=append(args,encoderArgs(p)...)
  if p.HasAudio(){args=append(args,"-map","["+audio+"]","-c:a","aac","-ar","48000","-ac","2","-b:a","128k")}else{args=append(args,"-an")}
  args=append(args,"-movflags","+faststart",output)
  if err:=exec.CommandContext(ctx,"ffmpeg",args...).Run();err!=nil{return err}

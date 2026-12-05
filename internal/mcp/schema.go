@@ -28,7 +28,9 @@ func schemaFor(t reflect.Type)schema{
   return s
  case reflect.Slice:return schema{"type":"array","items":schemaFor(t.Elem())}
  case reflect.Int,reflect.Int64:return schema{"type":"integer"}
- case reflect.String:return schema{"type":"string"}
+ case reflect.String:
+  if t==reflect.TypeOf(timeline.EncodingProfile("")){return schema{"type":"string","enum":timeline.EncodingProfiles()}}
+  return schema{"type":"string"}
  default:panic("unsupported timeline schema type")
  }
 }

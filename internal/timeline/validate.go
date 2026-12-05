@@ -19,6 +19,7 @@ func Validate(p Project) error {
   if c.DurationMS > maxMS-duration { return fmt.Errorf("project exceeds one hour") }
   duration += c.DurationMS
  }
+ if err:=validateEncoding(p);err!=nil{return err}
  if err:=validateStyle(p);err!=nil{return err}
  if err:=validateAudio(p);err!=nil{return err}
  if err:=validateTransitions(p);err!=nil{return err}
