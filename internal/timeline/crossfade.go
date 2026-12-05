@@ -11,6 +11,8 @@ func validateCrossfade(p Project) error {
  var total int64
  for i,c:=range p.Clips{
   total+=c.DurationMS
+  if _,err:=c.TransitionKind.XFadeName();err!=nil{return fmt.Errorf("clip %d: %w",i,err)}
+  if c.TransitionKind!=""&&c.CrossfadeMS<=0{return fmt.Errorf("transition kind requires positive crossfade at clip %d",i)}
   if c.CrossfadeMS<0||c.CrossfadeMS>10000{return fmt.Errorf("invalid crossfade at clip %d",i)}
   if c.CrossfadeMS>0&&(i==0||c.CrossfadeMS>=c.DurationMS||c.CrossfadeMS>=p.Clips[i-1].DurationMS){return fmt.Errorf("crossfade must be shorter than both adjacent clips")}
   if i+1<len(p.Clips)&&c.CrossfadeMS+p.Clips[i+1].CrossfadeMS>=c.DurationMS{return fmt.Errorf("overlapping crossfades at clip %d",i)}

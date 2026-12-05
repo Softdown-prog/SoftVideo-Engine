@@ -25,7 +25,8 @@ func crossfadeGraph(p timeline.Project)(string,string,string){
  for i:=1;i<len(p.Clips);i++{
   c:=p.Clips[i];nextV:=fmt.Sprintf("j%d",i);nextA:=fmt.Sprintf("aj%d",i)
   if c.CrossfadeMS>0{
-   graph=append(graph,fmt.Sprintf("[%s][v%d]xfade=transition=fade:duration=%s:offset=%s,%s[%s]",video,i,seconds(c.CrossfadeMS),seconds(elapsed-c.CrossfadeMS),normalize,nextV))
+   kind,_:=c.TransitionKind.XFadeName() // Project already validated by Engine.Render.
+   graph=append(graph,fmt.Sprintf("[%s][v%d]xfade=transition=%s:duration=%s:offset=%s,%s[%s]",video,i,kind,seconds(c.CrossfadeMS),seconds(elapsed-c.CrossfadeMS),normalize,nextV))
    if p.HasAudio(){graph=append(graph,fmt.Sprintf("[%s][a%d]acrossfade=d=%s[%s]",audio,i,seconds(c.CrossfadeMS),nextA))}
   }else{
    graph=append(graph,fmt.Sprintf("[%s][v%d]concat=n=2:v=1:a=0,%s[%s]",video,i,normalize,nextV))

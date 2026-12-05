@@ -16,7 +16,7 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 
 ## 10 — catálogo de transições
 
-- [ ] 10A: xfade com lista fechada de fade, fadeblack, fadewhite, wipeleft/right/up/down, slideleft/right/up/down.
+- [x] 10A: xfade com lista fechada de fade, fadeblack, fadewhite, wipeleft/right/up/down, slideleft/right/up/down. Implementado em TRANSITION_CATALOG.md; aprovação do CI registrada por commit.
 - [ ] 10B: transições radiais, zoom e desfoque somente se suportadas pela versão FFmpeg do Docker; limites de resolução, duração e custo.
 - [ ] 10C: presets de duração, curvas de áudio, testes de contagem de quadros, continuidade e composição com legendas.
 

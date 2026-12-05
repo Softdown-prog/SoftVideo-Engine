@@ -32,6 +32,7 @@ type Clip struct {
  FadeInMS int64 `json:"fade_in_ms,omitempty"`
  FadeOutMS int64 `json:"fade_out_ms,omitempty"`
  CrossfadeMS int64 `json:"crossfade_ms,omitempty"`
+ TransitionKind TransitionKind `json:"transition_kind,omitempty"`
  ZoomFrom int `json:"zoom_from,omitempty"`
  ZoomTo int `json:"zoom_to,omitempty"`
  PanX int `json:"pan_x,omitempty"`

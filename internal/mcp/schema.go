@@ -32,6 +32,7 @@ func schemaFor(t reflect.Type)schema{
   if s,ok:=colorSchema(t);ok{return s}
   return schema{"type":"integer"}
  case reflect.String:
+  if t==reflect.TypeOf(timeline.TransitionKind("")){return schema{"type":"string","enum":timeline.TransitionKinds(),"description":"Incoming video transition; requires positive crossfade_ms. Empty uses legacy fade."}}
   if t==reflect.TypeOf(timeline.EncodingProfile("")){return schema{"type":"string","enum":timeline.EncodingProfiles()}}
   return schema{"type":"string"}
  default:panic("unsupported timeline schema type")
