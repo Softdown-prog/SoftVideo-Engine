@@ -21,6 +21,18 @@ type Project struct {
  AlignY FrameAlignY `json:"align_y,omitempty"`
  CaptionTopInset CaptionInset `json:"caption_top_inset,omitempty"`
  CaptionBottomInset CaptionInset `json:"caption_bottom_inset,omitempty"`
+ CaptionFont CaptionFont `json:"caption_font,omitempty"`
+ CaptionColor CaptionColor `json:"caption_color,omitempty"`
+ CaptionStroke CaptionStroke `json:"caption_stroke,omitempty"`
+ CaptionStrokeColor CaptionColor `json:"caption_stroke_color,omitempty"`
+ CaptionShadowX CaptionShadow `json:"caption_shadow_x,omitempty"`
+ CaptionShadowY CaptionShadow `json:"caption_shadow_y,omitempty"`
+ CaptionShadowColor CaptionColor `json:"caption_shadow_color,omitempty"`
+ CaptionBoxMode CaptionBoxMode `json:"caption_box_mode,omitempty"`
+ CaptionBoxColor CaptionColor `json:"caption_box_color,omitempty"`
+ CaptionBoxOpacity CaptionBoxOpacity `json:"caption_box_opacity,omitempty"`
+ CaptionBoxPadding CaptionBoxPadding `json:"caption_box_padding,omitempty"`
+ CaptionAlign CaptionAlign `json:"caption_align,omitempty"`
  AudioMode string `json:"audio_mode,omitempty"`
  OriginalVolume int `json:"original_volume,omitempty"`
  SoundtrackID string `json:"soundtrack_id,omitempty"`

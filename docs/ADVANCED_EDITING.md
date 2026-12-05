@@ -29,7 +29,7 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 
 ## 12 — tipografia e legendas
 
-- [ ] 12A: catálogo de fontes instaladas/licenciadas, cor, contorno, sombra, fundo e alinhamento.
+- [x] 12A: catálogo de fontes instaladas/licenciadas, cor, contorno, sombra, fundo e alinhamento. Implementado em TYPOGRAPHY.md; aprovação do CI registrada por commit.
 - [ ] 12B: posições seguras, quebra de linhas, múltiplas regiões, validação de texto fora do quadro.
 - [ ] 12C: animações de entrada e saída, realce de palavras por tempo e importação SRT/VTT.
 - [ ] 12D: transcrição automática opcional em módulo independente; avaliar consumo antes de escolher modelo.

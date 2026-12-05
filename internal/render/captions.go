@@ -29,7 +29,7 @@ func captionFilter(p timeline.Project,position string,size int,filename string)s
   if p.CaptionTopInset>0{y=fmt.Sprintf("%d",p.CaptionTopInset)}
  }
  // Only generated filenames and validated numeric fields enter the filter.
- return fmt.Sprintf(",drawtext=font=DejaVu Sans:textfile=%s:expansion=none:fontcolor=white:fontsize=%d:box=1:boxcolor=black@0.65:boxborderw=4:x=(w-tw)/2:y=%s",filepath.Base(filename),size,y)
+ return fmt.Sprintf(",drawtext=%s:textfile=%s:expansion=none:fontcolor=%s:fontsize=%d%s:x=%s:y=%s",captionFont(p.CaptionFont),filepath.Base(filename),captionColor(p.CaptionColor,"white"),size,captionDecorations(p),captionHorizontal(p),y)
 }
 
 func timedCaptionFilters(p timeline.Project,c timeline.Clip,base string)string{
