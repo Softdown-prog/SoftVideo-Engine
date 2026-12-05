@@ -40,7 +40,9 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
  manifest:=filepath.Join(dir,"list.txt")
  if err=os.WriteFile(manifest,[]byte(list.String()),0600);err!=nil{return err}
  result:=filepath.Join(dir,"result.mp4")
- if err=exec.CommandContext(ctx,"ffmpeg","-nostdin","-v","error","-f","concat","-safe","1","-protocol_whitelist","file","-i",manifest,"-c","copy","-movflags","+faststart",result).Run();err!=nil{return err}
+ if p.HasCrossfade(){
+  if err=renderCrossfade(ctx,p,dir,result);err!=nil{return err}
+ }else if err=exec.CommandContext(ctx,"ffmpeg","-nostdin","-v","error","-f","concat","-safe","1","-protocol_whitelist","file","-i",manifest,"-c","copy","-movflags","+faststart",result).Run();err!=nil{return err}
  if p.SoundtrackID!=""{
   mixed:=filepath.Join(dir,"mixed.mp4")
   if err=e.mixSoundtrack(ctx,p,result,mixed);err!=nil{return fmt.Errorf("soundtrack: %w",err)}

@@ -21,5 +21,6 @@ func Validate(p Project) error {
  }
  if err:=validateStyle(p);err!=nil{return err}
  if err:=validateAudio(p);err!=nil{return err}
- return validateTransitions(p)
+ if err:=validateTransitions(p);err!=nil{return err}
+ return validateCrossfade(p)
 }

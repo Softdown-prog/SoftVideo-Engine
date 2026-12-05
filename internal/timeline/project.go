@@ -23,4 +23,5 @@ type Clip struct {
  CaptionSize int `json:"caption_size,omitempty"`
  FadeInMS int64 `json:"fade_in_ms,omitempty"`
  FadeOutMS int64 `json:"fade_out_ms,omitempty"`
+ CrossfadeMS int64 `json:"crossfade_ms,omitempty"`
 }
