@@ -12,7 +12,7 @@ import (
 
 const apiBase="http://127.0.0.1:8080"
 
-type Client struct{http *http.Client;base string}
+type Client struct{http *http.Client;base string;token string}
 
 func NewClient()*Client{
  return &Client{base:apiBase,http:&http.Client{
@@ -33,6 +33,7 @@ func(c *Client)requestBytes(ctx context.Context,method,path string,body []byte,t
  ctx,cancel:=context.WithTimeout(ctx,timeout);defer cancel()
  req,err:=http.NewRequestWithContext(ctx,method,c.base+path,bytes.NewReader(body));if err!=nil{return nil,nil,err}
  if body!=nil{req.Header.Set("Content-Type","application/json")}
+ if c.token!=""{req.Header.Set("Authorization","Bearer "+c.token)}
  res,err:=c.http.Do(req);if err!=nil{return nil,nil,errors.New("local API unavailable")}
  defer res.Body.Close()
  if res.StatusCode<200||res.StatusCode>=300{return nil,nil,errors.New("API rejected request: "+res.Status)}

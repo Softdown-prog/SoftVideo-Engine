@@ -9,5 +9,6 @@ import (
 )
 
 func main(){
- if err:=mcp.Serve(context.Background(),os.Stdin,os.Stdout,mcp.NewClient());err!=nil{log.Fatal(err)}
+ client,err:=mcp.NewConfiguredClient(os.Getenv("SOFTVIDEO_API_BASE_URL"),os.Getenv("SOFTVIDEO_MCP_TOKEN"));if err!=nil{log.Fatal(err)}
+ if err=mcp.Serve(context.Background(),os.Stdin,os.Stdout,client);err!=nil{log.Fatal(err)}
 }
