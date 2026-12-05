@@ -31,4 +31,10 @@ jobs:
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get install -y ffmpeg
-      - run: npm test
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go build -o "$RUNNER_TEMP/softvideo-test-engine" ./cmd/softvideo
+        working-directory: .
+      - run: SOFTVIDEO_TEST_ENGINE="$RUNNER_TEMP/softvideo-test-engine" npm test

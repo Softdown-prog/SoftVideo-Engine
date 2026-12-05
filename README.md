@@ -23,7 +23,8 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Autenticação por token e acesso REST HTTPS configurável: [guia](docs/SECURITY.md).
 - Teste de ponta a ponta MCP + API HTTPS + FFmpeg: [guia](docs/INTEGRATION.md).
 - Captura local de jogos com Playwright/Chromium: [guia](docs/CAPTURE.md).
-- Próximos passos: integração captura/edição, interoperabilidade MCP, isolamento, quotas e Docker/Painel.
+- Captura com importação e submissão automática de render: [guia](docs/CAPTURE_PIPELINE.md).
+- Próximos passos: captura determinística, interoperabilidade MCP, isolamento, quotas e Docker/Painel.
 
 ## Desenvolvimento
 Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go run ./cmd/softvideo`.

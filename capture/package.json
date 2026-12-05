@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "capture": "node cli.mjs"
+    "capture": "node cli.mjs",
+    "pipeline": "node pipeline-cli.mjs"
   },
   "dependencies": {
     "playwright": "1.56.1"
