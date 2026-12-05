@@ -15,3 +15,5 @@ Exemplo (substitua o ID pelo retornado no upload):
 ```
 
 O texto aparece durante todo o clipe. Para alterar a legenda sem dividir o clipe, use os campos descritos em CAPTIONS.md. O motor usa DejaVu Sans, texto branco com caixa preta translúcida, centralização e margem vertical fixa. Não há quebra automática, ajuste de texto longo, emojis garantidos, legendas SRT ou sobreposição de imagens nesta etapa. Texto muito longo pode ser cortado. Instale FFmpeg com drawtext e fonts-dejavu-core no ambiente Linux. A API continua local.
+
+A fase 11A adiciona margens independentes, borda e alinhamento: veja FRAME_LAYOUT.md.

@@ -23,6 +23,7 @@ func Validate(p Project) error {
  if err:=validateColor(p);err!=nil{return err}
  if err:=validateDetail(p);err!=nil{return err}
  if err:=validateStyle(p);err!=nil{return err}
+ if err:=validateFrameLayout(p);err!=nil{return err}
  if err:=validateAudio(p);err!=nil{return err}
  if err:=validateTransitions(p);err!=nil{return err}
  if err:=validateCrossfade(p);err!=nil{return err}

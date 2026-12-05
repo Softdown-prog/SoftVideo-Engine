@@ -8,6 +8,14 @@ type Project struct {
  FPS int `json:"fps"`
  Background string `json:"background,omitempty"`
  Margin int `json:"margin,omitempty"`
+ MarginTop FrameMargin `json:"margin_top,omitempty"`
+ MarginRight FrameMargin `json:"margin_right,omitempty"`
+ MarginBottom FrameMargin `json:"margin_bottom,omitempty"`
+ MarginLeft FrameMargin `json:"margin_left,omitempty"`
+ BorderWidth FrameBorder `json:"border_width,omitempty"`
+ BorderColor string `json:"border_color,omitempty"`
+ AlignX FrameAlignX `json:"align_x,omitempty"`
+ AlignY FrameAlignY `json:"align_y,omitempty"`
  AudioMode string `json:"audio_mode,omitempty"`
  OriginalVolume int `json:"original_volume,omitempty"`
  SoundtrackID string `json:"soundtrack_id,omitempty"`

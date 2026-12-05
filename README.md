@@ -33,6 +33,7 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Métricas de imagem amostradas via REST/MCP: [guia](docs/IMAGE_METRICS.md).
 - Catálogo de 16 transições de vídeo: [guia](docs/TRANSITION_CATALOG.md).
 - Presets de duração e curvas de áudio de transições: [guia](docs/TRANSITION_AUDIO.md).
+- Molduras com margens independentes, bordas e alinhamento: [guia](docs/FRAME_LAYOUT.md).
 - Segunda etapa de edição avançada: [roadmap](docs/ADVANCED_EDITING.md).
 - Pendências: deploy somente mediante autorização, quotas, isolamento adicional, validação nos jogos e interoperabilidade MCP.
 

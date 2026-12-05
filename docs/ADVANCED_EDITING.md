@@ -22,7 +22,7 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 
 ## 11 — molduras e composição
 
-- [ ] 11A: margens independentes, bordas, paleta e posicionamento do vídeo; não encobrir o HUD.
+- [x] 11A: margens independentes, bordas, paleta e posicionamento do vídeo; não encobrir o HUD por padrão. Implementado em FRAME_LAYOUT.md; aprovação do CI registrada por commit.
 - [ ] 11B: fundo desfocado, gradientes, layout vertical com região de título e rodapé.
 - [ ] 11C: overlays e logos PNG importados por ID, opacidade e posição; validar tamanho, transparência e limites.
 - [ ] 11D: templates reutilizáveis de divulgação de jogos, chamadas para ação e áreas seguras de interfaces sociais.
