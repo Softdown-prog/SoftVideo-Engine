@@ -21,6 +21,7 @@ func NewWithJobs(store *media.Store,q *jobs.Queue) http.Handler {
  mux.HandleFunc("GET /health",func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]any{"status":"ok","rendering":q!=nil})})
  mux.HandleFunc("POST /v1/projects/validate",validate)
  registerImagePresets(mux)
+ registerTransitionPresets(mux)
  if store!=nil {registerMedia(mux,store)}
  if q!=nil {registerJobs(mux,q);registerReview(mux,q)}
  return mux

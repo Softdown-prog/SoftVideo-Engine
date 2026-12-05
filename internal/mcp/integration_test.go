@@ -77,7 +77,7 @@ func TestIntegratedMCP(t *testing.T){
  if !bytes.Contains(init,[]byte(ProtocolVersion)){t.Fatal("protocol mismatch")}
  if err=enc.Encode(map[string]string{"jsonrpc":"2.0","method":"notifications/initialized"});err!=nil{t.Fatal(err)}
  var listed struct{Tools []Tool `json:"tools"`}
- if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=11{t.Fatal("unexpected tool registry",err)}
+ if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=12{t.Fatal("unexpected tool registry",err)}
  call:=func(name string,args any)ToolResult{
   t.Helper()
   var r ToolResult
@@ -85,6 +85,8 @@ func TestIntegratedMCP(t *testing.T){
   return r
  }
  call("health",map[string]any{})
+ var transitions struct{Version int `json:"version"`;Presets []timeline.TransitionPreset `json:"presets"`}
+ if err=json.Unmarshal([]byte(call("get_transition_presets",map[string]any{}).Content[0].Text),&transitions);err!=nil||transitions.Version!=1||len(transitions.Presets)!=3{t.Fatal(transitions,err)}
  var catalog struct{Version int `json:"version"`;Presets []timeline.ImagePreset `json:"presets"`}
  if err=json.Unmarshal([]byte(call("get_image_presets",map[string]any{}).Content[0].Text),&catalog);err!=nil||catalog.Version!=1||len(catalog.Presets)!=5{t.Fatal(catalog,err)}
  var imported media.Asset
@@ -118,6 +120,10 @@ func TestIntegratedMCP(t *testing.T){
  if err=json.Unmarshal([]byte(call("get_image_metrics",map[string]any{"id":id,"at_ms":[]int{0,500}}).Content[0].Text),&metrics);err!=nil||metrics.Version!=1||len(metrics.Samples)!=2||metrics.Samples[1].AtMS!=500{t.Fatal(metrics,err)}
  readonly,err:=NewConfiguredClient(server.URL,readToken);if err!=nil{t.Fatal(err)}
  readonly.http.Transport=httpClient.Transport
+ if r:=readonly.call(ctx,"get_transition_presets",nil);r.IsError{t.Fatal("read token cannot read transition presets")}
+ if r:=readonly.call(ctx,"get_transition_presets",json.RawMessage(`{"unknown":1}`));!r.IsError{t.Fatal("unexpected preset arguments")}
+ request("GET","/v1/presets/transition?foo=1",readToken,nil,400)
+ request("GET","/v1/presets/transition","",nil,401)
  if r:=readonly.call(ctx,"get_image_metrics",json.RawMessage(`{"id":"`+id+`","at_ms":[0]}`));r.IsError{t.Fatal("read token cannot read metrics")}
  if r:=readonly.call(ctx,"get_image_metrics",json.RawMessage(`{"id":"`+id+`","at_ms":[null]}`));!r.IsError{t.Fatal("null timestamp accepted")}
  request("GET","/v1/jobs/"+id+"/image-metrics?at_ms=0,0",readToken,nil,400)

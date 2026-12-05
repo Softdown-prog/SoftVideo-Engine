@@ -32,6 +32,7 @@ func schemaFor(t reflect.Type)schema{
   if s,ok:=colorSchema(t);ok{return s}
   return schema{"type":"integer"}
  case reflect.String:
+  if t==reflect.TypeOf(timeline.AudioCurve("")){return schema{"type":"string","enum":timeline.AudioCurves(),"description":"Incoming audio gain curve; requires original audio mode and positive crossfade_ms."}}
   if t==reflect.TypeOf(timeline.TransitionKind("")){return schema{"type":"string","enum":timeline.TransitionKinds(),"description":"Incoming video transition; requires positive crossfade_ms. Empty uses legacy fade."}}
   if t==reflect.TypeOf(timeline.EncodingProfile("")){return schema{"type":"string","enum":timeline.EncodingProfiles()}}
   return schema{"type":"string"}
@@ -51,6 +52,7 @@ func tools()[]Tool{
  id:=schema{"type":"object","properties":map[string]any{"id":schema{"type":"string","pattern":"^[a-f0-9]{32}$"}},"required":[]string{"id"},"additionalProperties":false}
  return append([]Tool{
   {"health","Check local SoftVideo API availability.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
+  {"get_transition_presets","List suggested transition durations and audio gain curves. Copy fields into the incoming clip; validate frame alignment.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"get_image_presets","List image presets. Copy the returned settings into a clip and adjust values before validating; no automatic effects.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"validate_project","Validate a v1 timeline without rendering. Time units are milliseconds; see project documentation for semantic limits.",project},
   {"submit_render","Queue a render using imported media IDs and a validated v1 timeline.",project},

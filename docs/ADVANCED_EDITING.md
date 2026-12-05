@@ -18,7 +18,7 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 
 - [x] 10A: xfade com lista fechada de fade, fadeblack, fadewhite, wipeleft/right/up/down, slideleft/right/up/down. Implementado em TRANSITION_CATALOG.md; aprovação do CI registrada por commit.
 - [x] 10B: transições radiais, zoom e desfoque somente se suportadas pela versão FFmpeg do Docker; limites de resolução, duração e custo. Cinco efeitos adicionais, orçamento de desfoque e smoke test Docker em TRANSITION_CATALOG.md; aprovação do CI registrada por commit.
-- [ ] 10C: presets de duração, curvas de áudio, testes de contagem de quadros, continuidade e composição com legendas.
+- [x] 10C: presets de duração, curvas de áudio, testes de contagem de quadros, continuidade e composição com legendas. Implementado em TRANSITION_AUDIO.md; aprovação do CI registrada por commit.
 
 ## 11 — molduras e composição
 
