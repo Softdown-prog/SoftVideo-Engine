@@ -32,11 +32,13 @@ func schemaFor(t reflect.Type)schema{
   return s
  case reflect.Slice:return schema{"type":"array","items":schemaFor(t.Elem())}
  case reflect.Int,reflect.Int64:
+  if t==reflect.TypeOf(timeline.CaptionFade(0)){return schema{"type":"integer","minimum":0,"maximum":2000}}
   if t==reflect.TypeOf(timeline.CaptionInset(0)){return schema{"type":"integer","minimum":0,"maximum":timeline.MaxCaptionInset,"description":"Caption inset in pixels; 0 keeps legacy five percent."}}
   if t==reflect.TypeOf(timeline.OverlayOpacity(0)){return schema{"type":"integer","minimum":0,"maximum":100,"description":"0 or omitted uses full opacity."}}
   if s,ok:=colorSchema(t);ok{return s}
   return schema{"type":"integer"}
  case reflect.String:
+  if t==reflect.TypeOf(timeline.CaptionLayout("")){return schema{"type":"string","enum":timeline.CaptionLayouts()}}
   if t==reflect.TypeOf(timeline.AudioCurve("")){return schema{"type":"string","enum":timeline.AudioCurves(),"description":"Incoming audio gain curve; requires original audio mode and positive crossfade_ms."}}
   if t==reflect.TypeOf(timeline.TransitionKind("")){return schema{"type":"string","enum":timeline.TransitionKinds(),"description":"Incoming video transition; requires positive crossfade_ms. Empty uses legacy fade."}}
   if t==reflect.TypeOf(timeline.EncodingProfile("")){return schema{"type":"string","enum":timeline.EncodingProfiles()}}
@@ -56,6 +58,7 @@ func tools()[]Tool{
  project:=schemaFor(reflect.TypeOf(projectArgs{}))
  id:=schema{"type":"object","properties":map[string]any{"id":schema{"type":"string","pattern":"^[a-f0-9]{32}$"}},"required":[]string{"id"},"additionalProperties":false}
  return append([]Tool{
+  subtitleTool(),
   {"health","Check local SoftVideo API availability.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"get_layout_templates","List game promotion layout templates with editable project settings, title and CTA hints and advisory safe areas.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"get_transition_presets","List suggested transition durations and audio gain curves. Copy fields into the incoming clip; validate frame alignment.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},

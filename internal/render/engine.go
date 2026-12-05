@@ -30,8 +30,8 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
   source,err=filepath.Abs(source);if err!=nil{return err}
   name:=fmt.Sprintf("%06d.mp4",i)
   captionFile:=fmt.Sprintf("caption-%06d.txt",i)
-  if c.Caption!=""{if err=os.WriteFile(filepath.Join(dir,captionFile),[]byte(c.Caption),0600);err!=nil{return err}}
-  if err=writeTimedCaptions(dir,captionFile,c);err!=nil{return err}
+  if c.Caption!=""{text,e:=p.CaptionText(c.Caption,c.CaptionPosition,c.CaptionSize);if e!=nil{return e};if err=os.WriteFile(filepath.Join(dir,captionFile),[]byte(text),0600);err!=nil{return err}}
+  if err=writeTimedCaptions(dir,captionFile,p,c);err!=nil{return err}
   original:=false
   if p.AudioMode=="original"{original,err=hasAudio(ctx,source);if err!=nil{return fmt.Errorf("clip %d audio: %w",i,err)}}
   args:=clipArgs(p,c,source,filepath.Join(dir,name),captionFile,original)

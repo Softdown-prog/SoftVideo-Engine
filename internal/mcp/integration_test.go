@@ -77,7 +77,7 @@ func TestIntegratedMCP(t *testing.T){
  if !bytes.Contains(init,[]byte(ProtocolVersion)){t.Fatal("protocol mismatch")}
  if err=enc.Encode(map[string]string{"jsonrpc":"2.0","method":"notifications/initialized"});err!=nil{t.Fatal(err)}
  var listed struct{Tools []Tool `json:"tools"`}
- if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=13{t.Fatal("unexpected tool registry",err)}
+ if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=14{t.Fatal("unexpected tool registry",err)}
  call:=func(name string,args any)ToolResult{
   t.Helper()
   var r ToolResult
@@ -85,6 +85,8 @@ func TestIntegratedMCP(t *testing.T){
   return r
  }
  call("health",map[string]any{})
+ var parsed struct{Captions []timeline.TimedCaption `json:"captions"`}
+ if err=json.Unmarshal([]byte(call("parse_subtitles",map[string]string{"format":"vtt","text":"WEBVTT\n\n00:00.000 --> 00:01.000\nRPG"}).Content[0].Text),&parsed);err!=nil||len(parsed.Captions)!=1{t.Fatal(parsed,err)}
  var layouts struct{Version int `json:"version"`;Templates []timeline.LayoutTemplate `json:"templates"`}
  if err=json.Unmarshal([]byte(call("get_layout_templates",map[string]any{}).Content[0].Text),&layouts);err!=nil||layouts.Version!=1||len(layouts.Templates)!=3{t.Fatal(layouts,err)}
  if err:=timeline.Validate(layouts.Templates[0].Settings.Apply(timeline.Project{Version:1,Clips:[]timeline.Clip{{MediaID:asset.ID,DurationMS:1000}}}));err!=nil{t.Fatal(err)}

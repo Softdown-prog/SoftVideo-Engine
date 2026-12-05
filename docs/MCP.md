@@ -31,3 +31,5 @@ get_transition_presets recebe argumentos vazios e retorna sugestões de duraçã
 ## Fase 11D — templates de divulgação
 
 get_layout_templates recebe argumentos vazios e retorna três modelos com settings editáveis, sugestões de título/CTA e áreas seguras indicativas. Veja LAYOUT_TEMPLATES.md.
+
+parse_subtitles: texto SRT/VTT simples, retorna cues editáveis; requer token de escrita. Veja CAPTION_BATCH.md.

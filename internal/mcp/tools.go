@@ -39,6 +39,7 @@ func result(text string,err error)ToolResult{
 func(c *Client)call(ctx context.Context,name string,raw json.RawMessage)ToolResult{
  bad:=func(err error)ToolResult{return result("",err)}
  switch name{
+ case "parse_subtitles":return c.callSubtitles(ctx,raw)
  case "health":
   if err:=decode(raw,&struct{}{});err!=nil{return bad(err)}
   s,e:=c.request(ctx,"GET","/health",nil);return result(s,e)

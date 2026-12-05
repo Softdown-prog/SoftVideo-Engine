@@ -32,5 +32,6 @@ func Validate(p Project) error {
  if err:=validateTransitions(p);err!=nil{return err}
  if err:=validateCrossfade(p);err!=nil{return err}
  if err:=validateMotion(p);err!=nil{return err}
- return validateCaptions(p)
+ if err:=validateCaptions(p);err!=nil{return err}
+ return validateCaptionLayout(p)
 }

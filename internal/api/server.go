@@ -23,6 +23,7 @@ func NewWithJobs(store *media.Store,q *jobs.Queue) http.Handler {
  registerImagePresets(mux)
  registerTransitionPresets(mux)
  registerLayoutTemplates(mux)
+ registerSubtitles(mux)
  if store!=nil {registerMedia(mux,store)}
  if q!=nil {registerJobs(mux,q);registerReview(mux,q)}
  return mux

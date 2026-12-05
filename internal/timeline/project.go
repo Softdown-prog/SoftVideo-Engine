@@ -21,6 +21,7 @@ type Project struct {
  AlignY FrameAlignY `json:"align_y,omitempty"`
  CaptionTopInset CaptionInset `json:"caption_top_inset,omitempty"`
  CaptionBottomInset CaptionInset `json:"caption_bottom_inset,omitempty"`
+ CaptionLayout CaptionLayout `json:"caption_layout,omitempty"`
  CaptionFont CaptionFont `json:"caption_font,omitempty"`
  CaptionColor CaptionColor `json:"caption_color,omitempty"`
  CaptionStroke CaptionStroke `json:"caption_stroke,omitempty"`
