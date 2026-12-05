@@ -17,7 +17,7 @@ func videoFilter(p timeline.Project,c timeline.Clip,captionFile string)string {
   filter=fitScale(vw,vh,c)+detailFilters(c)+viewportPad(p,vw,vh,color)+outerFrame(p,color)+fmt.Sprintf(",setsar=1,fps=%d",p.FPS)
  }
  if c.HasMotion(){filter=motionFilter(p,c,color)}
- filter=colorFilter(c)+filter
+ filter=speedVideo(c)+cropFilter(c)+colorFilter(c)+filter
  if c.Caption!=""{filter+=captionFilter(p,c.CaptionPosition,c.CaptionSize,captionFile)}
  return filter+timedCaptionFilters(p,c,captionFile)
 }

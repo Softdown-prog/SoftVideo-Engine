@@ -15,10 +15,12 @@ func Validate(p Project) error {
  const maxMS int64 = 3600000
  var duration int64
  for i, c := range p.Clips {
-  if !mediaID.MatchString(c.MediaID) || c.StartMS < 0 || c.DurationMS <= 0 || c.StartMS > maxMS || c.DurationMS > maxMS-c.StartMS { return fmt.Errorf("invalid clip %d",i) }
+  if !mediaID.MatchString(c.MediaID) || c.StartMS < 0 || c.DurationMS <= 0 || c.StartMS > maxMS || c.DurationMS > maxMS { return fmt.Errorf("invalid clip %d",i) }
   if c.DurationMS > maxMS-duration { return fmt.Errorf("project exceeds one hour") }
   duration += c.DurationMS
  }
+ if err:=validateSpeed(p);err!=nil{return err}
+ if err:=validateReframe(p);err!=nil{return err}
  if err:=validateEncoding(p);err!=nil{return err}
  if err:=validateColor(p);err!=nil{return err}
  if err:=validateDetail(p);err!=nil{return err}

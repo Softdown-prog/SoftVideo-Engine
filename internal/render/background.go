@@ -41,7 +41,7 @@ func backgroundGraph(p timeline.Project,c timeline.Clip,captionFile string)strin
   border:="white";if p.BorderColor!=""{border="0x"+p.BorderColor}
   foreground+=fmt.Sprintf(",pad=%d:%d:%d:%d:%s",w+2*b,h+2*b,b,b,border)
  }
- graph:=fmt.Sprintf("[0:v:0]%sfps=%d,split=2[fg][bg];[bg]%s[canvas];[fg]%s[front];[canvas][front]overlay=x=%d:y=%d:shortest=1,setsar=1",colorFilter(c),p.FPS,backgroundCanvas(p),foreground,x-b,y-b)
+ graph:=fmt.Sprintf("[0:v:0]%sfps=%d,split=2[fg][bg];[bg]%s[canvas];[fg]%s[front];[canvas][front]overlay=x=%d:y=%d:shortest=1,setsar=1",speedVideo(c)+colorFilter(c),p.FPS,backgroundCanvas(p),cropFilter(c)+foreground,x-b,y-b)
  if c.Caption!=""{graph+=captionFilter(p,c.CaptionPosition,c.CaptionSize,captionFile)}
  return graph+timedCaptionFilters(p,c,captionFile)+fadeFilters(c,false)+"[video]"
 }

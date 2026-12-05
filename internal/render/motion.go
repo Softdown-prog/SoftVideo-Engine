@@ -12,7 +12,7 @@ func motionFilter(p timeline.Project,c timeline.Clip,color string)string{
  w,h,_,_:=p.FrameArea()
  from,to:=c.ZoomRange()
  frames:=(c.DurationMS*int64(p.FPS)+999)/1000
- progress:=fmt.Sprintf("min(on/%d,1)",max(int64(1),frames-1))
+ progress:=easeMotion(fmt.Sprintf("min(on/%d,1)",max(int64(1),frames-1)),c.MotionCurve)
  z:=fmt.Sprintf("%.2f+(%.2f)*%s",float64(from)/100,float64(to-from)/100,progress)
  x:=fmt.Sprintf("(iw-iw/zoom)*(0.5+(%.2f)*%s)",float64(c.PanX)/200,progress)
  y:=fmt.Sprintf("(ih-ih/zoom)*(0.5+(%.2f)*%s)",float64(c.PanY)/200,progress)

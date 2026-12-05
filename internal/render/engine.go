@@ -37,6 +37,7 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
   args:=clipArgs(p,c,source,filepath.Join(dir,name),captionFile,original)
   cmd:=exec.CommandContext(ctx,"ffmpeg",args...);cmd.Dir=dir
   if err=cmd.Run();err!=nil{return fmt.Errorf("clip %d: %w",i,err)}
+  if c.HasSpeed(){if err=verifyFrames(ctx,filepath.Join(dir,name),c.DurationMS*int64(p.FPS)/1000);err!=nil{return fmt.Errorf("retimed clip %d: %w",i,err)}}
   fmt.Fprintf(&list,"file '%s'\n",name)
  }
  manifest:=filepath.Join(dir,"list.txt")

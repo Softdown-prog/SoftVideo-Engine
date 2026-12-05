@@ -36,8 +36,8 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 
 ## 13 — movimento e áudio
 
-- [ ] 13A: velocidade por clipe, câmera lenta/aceleração, sincronização audiovisual e limites.
-- [ ] 13B: curvas de zoom, recorte e reenquadramento; estabilização como opção posterior.
+- [x] 13A: velocidade por clipe, câmera lenta/aceleração, sincronização audiovisual e limites. Implementado em MOTION_BATCH.md; aprovação do CI por commit.
+- [x] 13B: curvas de zoom, recorte e reenquadramento; estabilização como opção posterior. Curvas de movimento e recorte estático implementados em MOTION_BATCH.md; tracking e estabilização não implementados.
 - [ ] 13C: normalização de loudness, equalização, redução de ruído e ducking de trilha.
 - [ ] 13D: efeitos sonoros por ID, posicionamento temporal e fades de volume.
 

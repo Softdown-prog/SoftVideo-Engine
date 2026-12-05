@@ -51,6 +51,11 @@ type Clip struct {
  MediaID string `json:"media_id"`
  StartMS int64 `json:"start_ms"`
  DurationMS int64 `json:"duration_ms"`
+ Speed PlaybackSpeed `json:"speed,omitempty"`
+ CropPercent CropPercent `json:"crop_percent,omitempty"`
+ CropX CropOffset `json:"crop_x,omitempty"`
+ CropY CropOffset `json:"crop_y,omitempty"`
+ MotionCurve MotionCurve `json:"motion_curve,omitempty"`
  Brightness Brightness `json:"brightness,omitempty"`
  Contrast Contrast `json:"contrast,omitempty"`
  Saturation Saturation `json:"saturation,omitempty"`
