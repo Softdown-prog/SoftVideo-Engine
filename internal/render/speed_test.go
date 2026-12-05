@@ -3,6 +3,9 @@ package render
 import (
  "context"
  "encoding/binary"
+ "encoding/json"
+ "math"
+ "strconv"
  "os/exec"
  "path/filepath"
  "strings"
@@ -23,7 +26,14 @@ func TestSpeedRender(t *testing.T){
    if err:=engine.Render(ctx,p,out);err!=nil{t.Fatal(err)}
    if err:=verifyFrames(ctx,out,30);err!=nil{t.Fatal(err)}
    pcm,err:=exec.Command("ffmpeg","-v","error","-i",out,"-map","0:a:0","-ac","1","-ar","48000","-f","s16le","-").Output()
-   if err!=nil||len(pcm)<94000||len(pcm)>98000{t.Fatal("audio duration mismatch",len(pcm),err)}
+   // AAC-LC encodes 1024 samples per frame. The concat remux may expose
+   // encoder priming plus the final frame's padding to the PCM decoder.
+   // Bound that overhead independently from the actual MP4 stream timings.
+   const samples=48000
+   const aacFrame=1024
+   if err!=nil||len(pcm)%2!=0||len(pcm)/2<samples-aacFrame||len(pcm)/2>samples+2*aacFrame{t.Fatal("audio sample count exceeds AAC padding allowance",len(pcm),err)}
+   verifySpeedAVTiming(t,out)
+
    // Count positive zero crossings in a half-second central window.
    count:=0;prev:=int16(0)
    for i:=12000;i<36000;i++{v:=int16(binary.LittleEndian.Uint16(pcm[i*2:]));if prev<0&&v>=0{count++};prev=v}
@@ -39,4 +49,24 @@ func TestSpeedRender(t *testing.T){
  out:=filepath.Join(dir,"combined.mp4")
  if err:=engine.Render(ctx,p,out);err!=nil{t.Fatal(err)}
  if err:=verifyFrames(ctx,out,48);err!=nil{t.Fatal(err)}
+}
+
+func verifySpeedAVTiming(t *testing.T,path string){
+ t.Helper()
+ raw,err:=exec.Command("ffprobe","-v","error","-show_entries","stream=codec_type,start_time,duration","-of","json",path).Output()
+ if err!=nil{t.Fatal(err)}
+ var probe struct{Streams []struct{Kind string `json:"codec_type"`;Start string `json:"start_time"`;Duration string `json:"duration"`} `json:"streams"`}
+ if err=json.Unmarshal(raw,&probe);err!=nil{t.Fatal(err)}
+ type interval struct{start,duration float64}
+ tracks:=map[string]interval{}
+ for _,s:=range probe.Streams{
+  if s.Kind!="audio"&&s.Kind!="video"{continue}
+  start,e1:=strconv.ParseFloat(s.Start,64)
+  duration,e2:=strconv.ParseFloat(s.Duration,64)
+  if e1!=nil||e2!=nil||math.IsNaN(start)||math.IsNaN(duration)||math.IsInf(start,0)||math.IsInf(duration,0)||duration<=0{t.Fatal("invalid stream timing",s)}
+  tracks[s.Kind]=interval{start,duration}
+ }
+ v,vok:=tracks["video"];a,aok:=tracks["audio"]
+ const frame=1.0/30
+ if !vok||!aok||math.Abs(v.duration-1)>0.001||math.Abs(a.duration-1)>frame||math.Abs(v.start-a.start)>frame||math.Abs(v.start+v.duration-a.start-a.duration)>frame{t.Fatal("audio/video timing differs by more than one output frame",tracks)}
 }
