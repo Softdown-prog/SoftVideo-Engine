@@ -12,4 +12,4 @@ Não combine o campo margin legado com os campos de layout avançado. Quando tod
 
 Exemplo vertical: {"version":1,"width":1080,"height":1920,"fps":30,"background":"152030","margin_top":360,"margin_bottom":480,"margin_left":24,"margin_right":24,"border_width":4,"border_color":"E6C070","align_y":"center","clips":[{"media_id":"ID_IMPORTADO","duration_ms":5000}]}.
 
-REST, CLI e MCP compartilham validação. Testes de geometria, parâmetros, compatibilidade, filtros e render FFmpeg verificam alinhamento, borda, fundo e zoom. Não há gradientes, blur, overlays ou áreas seguras automáticas ainda. Avaliação com HUD real e benchmark VPS pendentes; nenhum deploy.
+REST, CLI e MCP compartilham validação. Testes de geometria, parâmetros, compatibilidade, filtros e render FFmpeg verificam alinhamento, borda, fundo e zoom. A fase 11B oferece gradiente e blur exterior ao viewport: veja BACKGROUNDS.md. Overlays e áreas seguras automáticas permanecem pendentes. Avaliação com HUD real e benchmark VPS pendentes; nenhum deploy.

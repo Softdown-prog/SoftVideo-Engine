@@ -1,0 +1,10 @@
+# Fase 11B — fundos de composição
+
+Campos opcionais no projeto v1: background_mode vazio/solid (legado), gradient (gradiente vertical) ou blur (fundo animado derivado da mídia). Gradient exige background e background_end RGB de seis dígitos sem #. Blur aceita background_blur inteiro 0..20; 0 usa sigma 12, 1..20 intensidade do desfoque gaussiano. Background continua sendo a cor sólida do preenchimento interno do viewport; em gradient também é a cor superior. O efeito atua apenas na área exterior ao viewport e sua borda, não no letterbox interno. Requer pelo menos uma margem exterior positiva; aceita margin legado ou margens independentes conforme FRAME_LAYOUT.md.
+
+Exemplo vertical:
+{"version":1,"width":1080,"height":1920,"fps":30,"background_mode":"gradient","background":"142035","background_end":"352040","margin_top":400,"margin_bottom":500,"margin_left":24,"margin_right":24,"border_width":4,"border_color":"e7bc60","clips":[{"media_id":"ID_IMPORTADO","duration_ms":5000,"caption":"TERRANIA","caption_position":"top","caption_size":48}]}
+
+Para blur, troque background_mode por blur, retire background_end e opcionalmente indique background_blur. O fundo é calculado a 160x160 e ampliado ao canvas; somente o fundo decorativo é esticado. O gradiente usa faixa 2x128 e interpolação. A mídia principal continua ajustada proporcionalmente, com filtros de cor/detalhe, zoom opcional e borda fixa. Legendas e fades são aplicados depois da composição; áudio conserva seu mapeamento. Margens superior/inferior reservam regiões para título e rodapé; use caption_position ou cues temporizados top/bottom. Não há ajuste automático de texto, garantia de área segura ou título/rodapé persistentes separados nesta fase.
+
+Limites: modos novos até 2073600 pixels e 30 fps; blur até 120 s somados de clipes. Sem expressões arbitrárias ou dependências novas. Modo solid/omitido usa grafo legado. Testes verificam cores, geometria, áudio, zoom e frames reais sintéticos. Benchmark VPS e avaliação de gameplay real pendentes; nenhum deploy.

@@ -7,6 +7,9 @@ type Project struct {
  Height int `json:"height"`
  FPS int `json:"fps"`
  Background string `json:"background,omitempty"`
+ BackgroundMode BackgroundMode `json:"background_mode,omitempty"`
+ BackgroundEnd string `json:"background_end,omitempty"`
+ BackgroundBlur BackgroundBlur `json:"background_blur,omitempty"`
  Margin int `json:"margin,omitempty"`
  MarginTop FrameMargin `json:"margin_top,omitempty"`
  MarginRight FrameMargin `json:"margin_right,omitempty"`
