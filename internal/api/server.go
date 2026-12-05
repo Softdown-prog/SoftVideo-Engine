@@ -6,12 +6,14 @@ import (
  "net/http"
 
  "github.com/Softdown-prog/SoftVideo-Engine/internal/timeline"
+ "github.com/Softdown-prog/SoftVideo-Engine/internal/media"
 )
 
-func New() http.Handler {
+func New(stores ...*media.Store) http.Handler {
  mux:=http.NewServeMux()
  mux.HandleFunc("GET /health",func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]any{"status":"ok","rendering":false})})
  mux.HandleFunc("POST /v1/projects/validate",validate)
+ if len(stores)>0 && stores[0]!=nil {registerMedia(mux,stores[0])}
  return mux
 }
 
