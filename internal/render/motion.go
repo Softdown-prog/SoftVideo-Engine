@@ -1,0 +1,20 @@
+package render
+
+import (
+ "fmt"
+
+ "github.com/Softdown-prog/SoftVideo-Engine/internal/timeline"
+)
+
+// Zoom the fitted inner composition, not the outer frame or caption.
+// One output frame per input frame, after the input has been normalized to FPS.
+func motionFilter(p timeline.Project,c timeline.Clip,color string)string{
+ w,h:=p.Width-2*p.Margin,p.Height-2*p.Margin
+ from,to:=c.ZoomRange()
+ frames:=(c.DurationMS*int64(p.FPS)+999)/1000
+ progress:=fmt.Sprintf("min(on/%d,1)",max(int64(1),frames-1))
+ z:=fmt.Sprintf("%.2f+(%.2f)*%s",float64(from)/100,float64(to-from)/100,progress)
+ x:=fmt.Sprintf("(iw-iw/zoom)*(0.5+(%.2f)*%s)",float64(c.PanX)/200,progress)
+ y:=fmt.Sprintf("(ih-ih/zoom)*(0.5+(%.2f)*%s)",float64(c.PanY)/200,progress)
+ return fmt.Sprintf("scale=%d:%d:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:%s,setsar=1,fps=%d,zoompan=z='%s':x='%s':y='%s':d=1:s=%dx%d:fps=%d,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:%s,setsar=1",w,h,w,h,color,p.FPS,z,x,y,w,h,p.FPS,p.Width,p.Height,color)
+}

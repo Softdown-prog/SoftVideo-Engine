@@ -13,6 +13,7 @@ func videoFilter(p timeline.Project,c timeline.Clip,captionFile string)string {
  if p.Background!=""{color="0x"+p.Background}
  innerW,innerH:=w-2*p.Margin,h-2*p.Margin
  filter:=fmt.Sprintf("scale=%d:%d:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:%s,setsar=1,fps=%d",innerW,innerH,w,h,color,p.FPS)
+ if c.HasMotion(){filter=motionFilter(p,c,color)}
  if c.Caption==""{return filter}
  size:=c.CaptionSize
  if size==0{size=max(1,min(w,h)/16)}
