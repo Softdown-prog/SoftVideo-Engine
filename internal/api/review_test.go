@@ -40,6 +40,11 @@ func TestReviewAPI(t *testing.T){
  sc,err:=jpeg.DecodeConfig(bytes.NewReader(sw.Body.Bytes()));if err!=nil||sc.Width!=256||sc.Height!=128{t.Fatal(sc,err)}
  for _,tc:=range []struct{query string;code int}{{"",400},{"?at_ms=500,100",400},{"?at_ms=100,500&columns=4",400},{"?at_ms=100,500&max_edge=321",400},{"?at_ms=100,2000",422}}{if sw=request(sheet+tc.query);sw.Code!=tc.code{t.Errorf("sheet %s: got %d want %d",tc.query,sw.Code,tc.code)}}
  if sw=request("/v1/jobs/unknown/sheet?at_ms=0,100");sw.Code!=404{t.Fatal(sw.Code)}
+ preview:="/v1/jobs/"+j.ID+"/preview"
+ pw:=request(preview+"?at_ms=0&duration_ms=500&max_edge=160")
+ if pw.Code!=200||pw.Header().Get("Content-Type")!="video/mp4"||pw.Body.Len()<12||string(pw.Body.Bytes()[4:8])!="ftyp"{t.Fatal("invalid preview",pw.Code)}
+ for _,tc:=range []struct{query string;code int}{{"",400},{"?at_ms=0&duration_ms=30001",400},{"?at_ms=0&duration_ms=500&max_edge=129",400},{"?at_ms=2000&duration_ms=500",422},{"?at_ms=0&duration_ms=500&path=/etc/passwd",400}}{if pw=request(preview+tc.query);pw.Code!=tc.code{t.Errorf("preview %s: got %d want %d",tc.query,pw.Code,tc.code)}}
+ if pw=request("/v1/jobs/unknown/preview?at_ms=0&duration_ms=500");pw.Code!=404{t.Fatal(pw.Code)}
  path:="/v1/jobs/"+j.ID+"/frame"
  w:=request(path+"?at_ms=500&max_edge=160")
  if w.Code!=200||w.Header().Get("Content-Type")!="image/jpeg"{t.Fatal(w.Code,w.Body.String())}

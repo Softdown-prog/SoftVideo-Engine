@@ -13,6 +13,7 @@ func registerReview(mux *http.ServeMux,q *jobs.Queue){
  extractor:=review.New()
  registerQuality(mux,q,extractor)
  registerSheet(mux,q,extractor)
+ registerPreview(mux,q,extractor)
  mux.HandleFunc("GET /v1/jobs/{id}/frame",func(w http.ResponseWriter,r *http.Request){
   values:=r.URL.Query()
   for key,v:=range values{if (key!="at_ms"&&key!="max_edge")||len(v)!=1{reply(w,400,map[string]string{"error":"invalid preview query"});return}}
