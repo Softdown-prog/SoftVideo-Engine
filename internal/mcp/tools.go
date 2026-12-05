@@ -23,16 +23,18 @@ func decode(raw json.RawMessage,dst any)error{
 }
 
 type ToolResult struct{
- Content []TextContent `json:"content"`
+ Content []Content `json:"content"`
  IsError bool `json:"isError,omitempty"`
 }
-type TextContent struct{
+type Content struct{
  Type string `json:"type"`
- Text string `json:"text"`
+ Text string `json:"text,omitempty"`
+ Data string `json:"data,omitempty"`
+ MimeType string `json:"mimeType,omitempty"`
 }
 func result(text string,err error)ToolResult{
- if err!=nil{return ToolResult{Content:[]TextContent{{"text",err.Error()}},IsError:true}}
- return ToolResult{Content:[]TextContent{{"text",text}}}
+ if err!=nil{return ToolResult{Content:[]Content{{Type:"text",Text:err.Error()}},IsError:true}}
+ return ToolResult{Content:[]Content{{Type:"text",Text:text}}}
 }
 func(c *Client)call(ctx context.Context,name string,raw json.RawMessage)ToolResult{
  bad:=func(err error)ToolResult{return result("",err)}
@@ -55,6 +57,7 @@ func(c *Client)call(ctx context.Context,name string,raw json.RawMessage)ToolResu
   if name=="cancel_render"{method="POST";path+="/cancel"}
   if name=="get_media"{path="/v1/media/"+a.ID}
   s,e:=c.request(ctx,method,path,nil);return result(s,e)
+ case "get_frame","get_sheet","get_quality":return c.callReview(ctx,name,raw)
  default:return bad(errors.New("unknown tool"))
  }
 }

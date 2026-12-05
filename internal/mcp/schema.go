@@ -43,12 +43,12 @@ type Tool struct{
 func tools()[]Tool{
  project:=schemaFor(reflect.TypeOf(projectArgs{}))
  id:=schema{"type":"object","properties":map[string]any{"id":schema{"type":"string","pattern":"^[a-f0-9]{32}$"}},"required":[]string{"id"},"additionalProperties":false}
- return []Tool{
+ return append([]Tool{
   {"health","Check local SoftVideo API availability.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"validate_project","Validate a v1 timeline without rendering. Time units are milliseconds; see project documentation for semantic limits.",project},
   {"submit_render","Queue a render using imported media IDs and a validated v1 timeline.",project},
   {"get_render","Get render status and project by job ID.",id},
   {"cancel_render","Cancel a queued or running render by job ID.",id},
   {"get_media","Read metadata of previously imported media by ID.",id},
- }
+ },reviewTools()...)
 }
