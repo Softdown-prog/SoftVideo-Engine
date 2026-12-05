@@ -23,6 +23,9 @@ type Clip struct {
  Contrast Contrast `json:"contrast,omitempty"`
  Saturation Saturation `json:"saturation,omitempty"`
  Gamma Gamma `json:"gamma,omitempty"`
+ Sharpness Sharpness `json:"sharpness,omitempty"`
+ Denoise Denoise `json:"denoise,omitempty"`
+ ScaleMode ScaleMode `json:"scale_mode,omitempty"`
  Caption string `json:"caption,omitempty"`
  CaptionPosition string `json:"caption_position,omitempty"`
  CaptionSize int `json:"caption_size,omitempty"`

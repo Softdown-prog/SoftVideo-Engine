@@ -16,5 +16,5 @@ func motionFilter(p timeline.Project,c timeline.Clip,color string)string{
  z:=fmt.Sprintf("%.2f+(%.2f)*%s",float64(from)/100,float64(to-from)/100,progress)
  x:=fmt.Sprintf("(iw-iw/zoom)*(0.5+(%.2f)*%s)",float64(c.PanX)/200,progress)
  y:=fmt.Sprintf("(ih-ih/zoom)*(0.5+(%.2f)*%s)",float64(c.PanY)/200,progress)
- return fmt.Sprintf("scale=%d:%d:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:%s,setsar=1,fps=%d,zoompan=z='%s':x='%s':y='%s':d=1:s=%dx%d:fps=%d,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:%s,setsar=1",w,h,w,h,color,p.FPS,z,x,y,w,h,p.FPS,p.Width,p.Height,color)
+ return fitScale(w,h,c)+detailFilters(c)+fmt.Sprintf(",pad=%d:%d:(ow-iw)/2:(oh-ih)/2:%s,setsar=1,fps=%d,zoompan=z='%s':x='%s':y='%s':d=1:s=%dx%d:fps=%d,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:%s,setsar=1",w,h,color,p.FPS,z,x,y,w,h,p.FPS,p.Width,p.Height,color)
 }

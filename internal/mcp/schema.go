@@ -12,6 +12,7 @@ type schema map[string]any
 // Derive the structural schema from the same Go contract used by the REST API.
 // Semantic constraints remain enforced by timeline.Validate on every call.
 func schemaFor(t reflect.Type)schema{
+ if s,ok:=detailSchema(t);ok{return s}
  switch t.Kind(){
  case reflect.Struct:
   props:=map[string]any{};required:=[]string{}

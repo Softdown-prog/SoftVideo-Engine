@@ -28,6 +28,7 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Preparação Docker do motor e captura independente: [guia para Dot/Painel](docs/DOCKER.md).
 - Perfis de codificação econômico, padrão e alta qualidade: [guia](docs/ENCODING.md).
 - Correção de brilho, contraste, saturação e gamma por clipe: [guia](docs/COLOR.md).
+- Nitidez, redução de ruído e escala por clipe: [guia](docs/DETAIL.md).
 - Segunda etapa de edição avançada: [roadmap](docs/ADVANCED_EDITING.md).
 - Pendências: deploy somente mediante autorização, quotas, isolamento adicional, validação nos jogos e interoperabilidade MCP.
 
