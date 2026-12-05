@@ -1,0 +1,12 @@
+# Roadmap
+
+1. Fundação: contrato versionado, validação, API local e CI.
+2. Mídia: ingestão por upload, IDs, FFprobe e armazenamento isolado.
+3. Renderização: composição tipada, fila persistente, cancelamento e MP4 H.264.
+4. Edição: áudio, texto, transições, zoom e formatos verticais.
+5. Revisão: miniaturas, prévias, detecção de quadros pretos/congelados e silêncio.
+6. MCP: ferramentas tipadas para agentes, autenticação e autorização.
+7. Captura: Playwright isolado, roteiros e capturas de jogos.
+8. Docker e integração com Painel: limites configuráveis, observabilidade e recuperação.
+
+Cada etapa requer testes e documentação. Nenhuma etapa posterior está implementada nesta fundação.
