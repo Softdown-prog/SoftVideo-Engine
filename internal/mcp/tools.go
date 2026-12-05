@@ -42,6 +42,9 @@ func(c *Client)call(ctx context.Context,name string,raw json.RawMessage)ToolResu
  case "health":
   if err:=decode(raw,&struct{}{});err!=nil{return bad(err)}
   s,e:=c.request(ctx,"GET","/health",nil);return result(s,e)
+ case "get_image_presets":
+  if err:=decode(raw,&struct{}{});err!=nil{return bad(err)}
+  s,e:=c.request(ctx,"GET","/v1/presets/image",nil);return result(s,e)
  case "validate_project","submit_render":
   var a projectArgs
   if err:=decode(raw,&a);err!=nil{return bad(err)}

@@ -29,6 +29,7 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Perfis de codificação econômico, padrão e alta qualidade: [guia](docs/ENCODING.md).
 - Correção de brilho, contraste, saturação e gamma por clipe: [guia](docs/COLOR.md).
 - Nitidez, redução de ruído e escala por clipe: [guia](docs/DETAIL.md).
+- Catálogo de cinco presets de imagem via REST/MCP: [guia](docs/IMAGE_PRESETS.md).
 - Segunda etapa de edição avançada: [roadmap](docs/ADVANCED_EDITING.md).
 - Pendências: deploy somente mediante autorização, quotas, isolamento adicional, validação nos jogos e interoperabilidade MCP.
 

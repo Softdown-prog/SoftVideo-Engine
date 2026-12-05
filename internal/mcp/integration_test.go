@@ -77,7 +77,7 @@ func TestIntegratedMCP(t *testing.T){
  if !bytes.Contains(init,[]byte(ProtocolVersion)){t.Fatal("protocol mismatch")}
  if err=enc.Encode(map[string]string{"jsonrpc":"2.0","method":"notifications/initialized"});err!=nil{t.Fatal(err)}
  var listed struct{Tools []Tool `json:"tools"`}
- if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=9{t.Fatal("unexpected tool registry",err)}
+ if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=10{t.Fatal("unexpected tool registry",err)}
  call:=func(name string,args any)ToolResult{
   t.Helper()
   var r ToolResult
@@ -85,9 +85,12 @@ func TestIntegratedMCP(t *testing.T){
   return r
  }
  call("health",map[string]any{})
+ var catalog struct{Version int `json:"version"`;Presets []timeline.ImagePreset `json:"presets"`}
+ if err=json.Unmarshal([]byte(call("get_image_presets",map[string]any{}).Content[0].Text),&catalog);err!=nil||catalog.Version!=1||len(catalog.Presets)!=5{t.Fatal(catalog,err)}
  var imported media.Asset
  if err=json.Unmarshal([]byte(call("get_media",map[string]string{"id":asset.ID}).Content[0].Text),&imported);err!=nil||imported.ID!=asset.ID{t.Fatal("media mismatch",err)}
  p:=timeline.Project{Version:1,Width:90,Height:160,FPS:30,AudioMode:"original",Clips:[]timeline.Clip{{MediaID:asset.ID,DurationMS:1000,Caption:"TERRANIA",CaptionSize:12}}}
+ p.Clips[0]=catalog.Presets[2].Settings.Apply(p.Clips[0])
  call("validate_project",projectArgs{Project:p})
  var j jobs.Job
  if err=json.Unmarshal([]byte(call("submit_render",projectArgs{Project:p}).Content[0].Text),&j);err!=nil||!validID.MatchString(j.ID){t.Fatal("invalid job",err)}
@@ -113,6 +116,8 @@ func TestIntegratedMCP(t *testing.T){
  if err=json.Unmarshal([]byte(call("get_quality",idArgs{ID:id}).Content[0].Text),&quality);err!=nil||!quality.HasAudio||quality.ScannedMS<900||quality.ScannedMS>1100{t.Fatal(quality,err)}
  readonly,err:=NewConfiguredClient(server.URL,readToken);if err!=nil{t.Fatal(err)}
  readonly.http.Transport=httpClient.Transport
+ if r:=readonly.call(ctx,"get_image_presets",nil);r.IsError{t.Fatal("read token cannot read catalog")}
+ if r:=readonly.call(ctx,"get_image_presets",json.RawMessage(`{"url":"https://example.com"}`));!r.IsError{t.Fatal("unexpected catalog arguments accepted")}
  if r:=readonly.call(ctx,"get_render",json.RawMessage(`{"id":"`+id+`"}`));r.IsError{t.Fatal("read token cannot read")}
  args,err:=json.Marshal(projectArgs{Project:p});if err!=nil{t.Fatal(err)}
  if r:=readonly.call(ctx,"submit_render",args);!r.IsError{t.Fatal("read token submitted render")}

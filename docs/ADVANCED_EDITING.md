@@ -11,7 +11,7 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 - [x] 9A: perfis de codificação (econômico, padrão, alta qualidade), CRF e preset controlados; comportamento legado intacto, inclusive composição com transições. Implementado em ENCODING.md; aprovação do CI registrada por commit.
 - [x] 9B: ajustes de brilho, contraste, saturação e gamma por clipe; filtros antes de molduras e legendas; testes de luminância e cor. Implementado em COLOR.md; aprovação do CI registrada por commit.
 - [x] 9C: nitidez moderada, redução de ruído e métodos de escala (bicúbico, Lanczos, vizinho mais próximo para pixel art); comparar resultados sem prometer recuperar detalhes perdidos. Implementado em DETAIL.md; aprovação do CI registrada por commit.
-- [ ] 9D: presets neutro, gameplay/pixel art, vídeo real e cinematográfico; permitir ajustes controlados, não aplicar automaticamente.
+- [x] 9D: presets neutro, gameplay/pixel art, vídeo real e cinematográfico; permitir ajustes controlados, não aplicar automaticamente. Implementado em IMAGE_PRESETS.md; aprovação do CI registrada por commit.
 - [ ] 9E: análise de nitidez, exposição e métricas de qualidade; amostragem limitada e comparação de antes/depois.
 
 ## 10 — catálogo de transições

@@ -50,6 +50,7 @@ func tools()[]Tool{
  id:=schema{"type":"object","properties":map[string]any{"id":schema{"type":"string","pattern":"^[a-f0-9]{32}$"}},"required":[]string{"id"},"additionalProperties":false}
  return append([]Tool{
   {"health","Check local SoftVideo API availability.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
+  {"get_image_presets","List image presets. Copy the returned settings into a clip and adjust values before validating; no automatic effects.",schema{"type":"object","properties":map[string]any{},"additionalProperties":false}},
   {"validate_project","Validate a v1 timeline without rendering. Time units are milliseconds; see project documentation for semantic limits.",project},
   {"submit_render","Queue a render using imported media IDs and a validated v1 timeline.",project},
   {"get_render","Get render status and project by job ID.",id},
