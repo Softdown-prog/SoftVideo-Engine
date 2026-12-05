@@ -2,19 +2,18 @@
 
 Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição manual permanece no CapCut.
 
-## Objetivo
-Produzir vídeos reproduzíveis a partir de mídia real e projetos JSON, com API REST, futura interface MCP, prévias e renderização FFmpeg.
-
 ## MVP
 - Contrato JSON de linha do tempo e validação determinística.
 - API local para validar projetos e consultar saúde.
-- Próxima etapa: armazenamento de mídia, fila persistente, FFprobe e renderização MP4.
-- Captura Playwright e MCP em etapas posteriores.
-
-## Segurança
-Não executar comandos arbitrários fornecidos por agentes. Usar argumentos FFmpeg tipados, mídia local identificada por ID, diretórios isolados e limites de recursos. Não expor a API sem autenticação. Não instalar nem publicar na VPS sem autorização específica.
+- Importação de mídia por streaming, persistência local e análise FFprobe: [guia](docs/MEDIA.md).
+- Renderização MP4 H.264 local: [guia](docs/RENDER.md).
+- Fila persistente, status, cancelamento e download pela API local: [guia](docs/JOBS.md).
+- Próximos passos: áudio, legendas, molduras, captura Playwright e MCP.
 
 ## Desenvolvimento
-Go 1.24 ou superior. `go test ./...` e `go run ./cmd/softvideo`.
+Go 1.24 ou superior, FFmpeg/FFprobe. `go test ./...` e `go run ./cmd/softvideo`.
 
-Projeto em desenvolvimento; nenhuma capacidade de renderização está disponível nesta primeira etapa.
+## Segurança
+API somente em loopback; não publicar sem autenticação, isolamento e quotas de disco. Não executar comandos arbitrários enviados por agentes. Não instalar nem publicar na VPS sem autorização específica.
+
+Projeto em desenvolvimento; a renderização inicial não inclui áudio.

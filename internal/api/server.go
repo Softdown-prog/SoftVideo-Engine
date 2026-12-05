@@ -6,12 +6,22 @@ import (
  "net/http"
 
  "github.com/Softdown-prog/SoftVideo-Engine/internal/timeline"
+ "github.com/Softdown-prog/SoftVideo-Engine/internal/media"
+ "github.com/Softdown-prog/SoftVideo-Engine/internal/jobs"
 )
 
-func New() http.Handler {
+func New(stores ...*media.Store) http.Handler {
+ var store *media.Store
+ if len(stores)>0 {store=stores[0]}
+ return NewWithJobs(store,nil)
+}
+
+func NewWithJobs(store *media.Store,q *jobs.Queue) http.Handler {
  mux:=http.NewServeMux()
- mux.HandleFunc("GET /health",func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]any{"status":"ok","rendering":false})})
+ mux.HandleFunc("GET /health",func(w http.ResponseWriter,r *http.Request){reply(w,200,map[string]any{"status":"ok","rendering":q!=nil})})
  mux.HandleFunc("POST /v1/projects/validate",validate)
+ if store!=nil {registerMedia(mux,store)}
+ if q!=nil {registerJobs(mux,q)}
  return mux
 }
 
