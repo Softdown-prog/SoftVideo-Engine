@@ -35,6 +35,7 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Presets de duração e curvas de áudio de transições: [guia](docs/TRANSITION_AUDIO.md).
 - Molduras com margens independentes, bordas e alinhamento: [guia](docs/FRAME_LAYOUT.md).
 - Fundos em gradiente e desfoque animado: [guia](docs/BACKGROUNDS.md).
+- Logos PNG transparentes e marcas d'água: [guia](docs/OVERLAYS.md).
 - Segunda etapa de edição avançada: [roadmap](docs/ADVANCED_EDITING.md).
 - Pendências: deploy somente mediante autorização, quotas, isolamento adicional, validação nos jogos e interoperabilidade MCP.
 

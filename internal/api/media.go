@@ -8,6 +8,7 @@ import (
 )
 
 func registerMedia(mux *http.ServeMux,s *media.Store) {
+ registerPNG(mux,s)
  mux.HandleFunc("POST /v1/media",func(w http.ResponseWriter,r *http.Request){
   a,err:=s.Import(r.Context(),r.Body)
   if err!=nil {

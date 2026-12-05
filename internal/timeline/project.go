@@ -23,6 +23,12 @@ type Project struct {
  OriginalVolume int `json:"original_volume,omitempty"`
  SoundtrackID string `json:"soundtrack_id,omitempty"`
  SoundtrackVolume int `json:"soundtrack_volume,omitempty"`
+ OverlayID string `json:"overlay_id,omitempty"`
+ OverlayX int `json:"overlay_x,omitempty"`
+ OverlayY int `json:"overlay_y,omitempty"`
+ OverlayWidth int `json:"overlay_width,omitempty"`
+ OverlayHeight int `json:"overlay_height,omitempty"`
+ OverlayOpacity OverlayOpacity `json:"overlay_opacity,omitempty"`
  Clips []Clip `json:"clips"`
 }
 

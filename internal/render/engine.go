@@ -20,7 +20,8 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
  if err:=timeline.Validate(p);err!=nil{return err}
  if e.Sources==nil{return errors.New("missing media store")}
  ctx,cancel:=context.WithTimeout(ctx,2*time.Hour);defer cancel()
- output,err:=filepath.Abs(output);if err!=nil{return err}
+ logo,err:=e.overlaySource(p);if err!=nil{return err}
+ output,err=filepath.Abs(output);if err!=nil{return err}
  dir,err:=os.MkdirTemp(filepath.Dir(output),".render-");if err!=nil{return err}
  defer os.RemoveAll(dir)
  var list strings.Builder
@@ -48,6 +49,11 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
   mixed:=filepath.Join(dir,"mixed.mp4")
   if err=e.mixSoundtrack(ctx,p,result,mixed);err!=nil{return fmt.Errorf("soundtrack: %w",err)}
   result=mixed
+ }
+ if logo!=""{
+  overlaid:=filepath.Join(dir,"overlaid.mp4")
+  if err=renderOverlay(ctx,p,result,logo,overlaid);err!=nil{return fmt.Errorf("overlay: %w",err)}
+  result=overlaid
  }
  if err=ctx.Err();err!=nil{return err}
  return os.Rename(result,output)

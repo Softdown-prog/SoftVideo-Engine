@@ -35,6 +35,10 @@ func NewStore(root string,maxBytes int64,p Prober)(*Store,error) {
 }
 
 func (s *Store) Import(ctx context.Context,r io.Reader)(Asset,error) {
+ return s.importAsset(ctx,r,s.maxBytes,"")
+}
+
+func (s *Store) importAsset(ctx context.Context,r io.Reader,limit int64,kind string)(Asset,error) {
  select {case s.slot<-struct{}{}:defer func(){<-s.slot}();default:return Asset{},ErrBusy}
  var raw [16]byte
  if _,err:=rand.Read(raw[:]);err!=nil {return Asset{},err}
@@ -43,16 +47,22 @@ func (s *Store) Import(ctx context.Context,r io.Reader)(Asset,error) {
  defer os.RemoveAll(dir)
  path:=filepath.Join(dir,"source")
  f,err:=os.OpenFile(path,os.O_CREATE|os.O_EXCL|os.O_WRONLY,0600);if err!=nil {return Asset{},err}
- n,copyErr:=io.Copy(f,io.LimitReader(r,s.maxBytes+1))
+ n,copyErr:=io.Copy(f,io.LimitReader(r,limit+1))
  closeErr:=f.Close()
  if copyErr!=nil {return Asset{},copyErr}
  if closeErr!=nil {return Asset{},closeErr}
- if n>s.maxBytes {return Asset{},ErrTooLarge}
+ if n>limit {return Asset{},ErrTooLarge}
  if n==0 {return Asset{},ErrInvalid}
  if err=ctx.Err();err!=nil {return Asset{},err}
- p,err:=s.probe.Probe(ctx,path);if err!=nil {return Asset{},ErrInvalid}
+ var p json.RawMessage
+ if kind==PNGKind{
+  p,n,err=normalizePNG(ctx,path);if err!=nil{return Asset{},err}
+  if n>limit{return Asset{},ErrTooLarge}
+ }else{
+  p,err=s.probe.Probe(ctx,path);if err!=nil{return Asset{},ErrInvalid}
+ }
  if !json.Valid(p) {return Asset{},ErrInvalid}
- a:=Asset{ID:id,Bytes:n,Probe:p}
+ a:=Asset{ID:id,Bytes:n,Probe:p,Kind:kind}
  data,err:=json.Marshal(a);if err!=nil {return Asset{},err}
  if err=os.WriteFile(filepath.Join(dir,"metadata.json"),data,0600);err!=nil {return Asset{},err}
  if err=ctx.Err();err!=nil {return Asset{},err}

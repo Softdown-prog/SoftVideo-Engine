@@ -24,7 +24,7 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 
 - [x] 11A: margens independentes, bordas, paleta e posicionamento do vídeo; não encobrir o HUD por padrão. Implementado em FRAME_LAYOUT.md; aprovação do CI registrada por commit.
 - [x] 11B: fundo desfocado, gradientes, layout vertical com margens reservadas para título e rodapé. Implementado em BACKGROUNDS.md; aprovação do CI registrada por commit. Ajuste automático de texto permanece na fase 12.
-- [ ] 11C: overlays e logos PNG importados por ID, opacidade e posição; validar tamanho, transparência e limites.
+- [x] 11C: overlays e logos PNG importados por ID, opacidade e posição; validar tamanho, transparência e limites. Um PNG global normalizado, aplicado após transições; implementado em OVERLAYS.md; aprovação do CI registrada por commit.
 - [ ] 11D: templates reutilizáveis de divulgação de jogos, chamadas para ação e áreas seguras de interfaces sociais.
 
 ## 12 — tipografia e legendas

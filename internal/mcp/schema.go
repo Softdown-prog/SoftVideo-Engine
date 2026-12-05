@@ -31,6 +31,7 @@ func schemaFor(t reflect.Type)schema{
   return s
  case reflect.Slice:return schema{"type":"array","items":schemaFor(t.Elem())}
  case reflect.Int,reflect.Int64:
+  if t==reflect.TypeOf(timeline.OverlayOpacity(0)){return schema{"type":"integer","minimum":0,"maximum":100,"description":"0 or omitted uses full opacity."}}
   if s,ok:=colorSchema(t);ok{return s}
   return schema{"type":"integer"}
  case reflect.String:
