@@ -51,7 +51,7 @@ func(q *Queue) Close(){
 
 func(q *Queue) Submit(p timeline.Project)(Job,error){
  if err:=timeline.Validate(p);err!=nil{return Job{},fmt.Errorf("%w: %v",ErrInvalid,err)}
- p.Clips=append([]timeline.Clip(nil),p.Clips...)
+ p=p.Clone()
  q.mu.Lock();defer q.mu.Unlock()
  if q.closed{return Job{},ErrClosed}
  active:=0
@@ -66,7 +66,7 @@ func(q *Queue) Submit(p timeline.Project)(Job,error){
  return clone(j),nil
 }
 
-func clone(j Job)Job{j.Project.Clips=append([]timeline.Clip(nil),j.Project.Clips...);return j}
+func clone(j Job)Job{j.Project=j.Project.Clone();return j}
 func(q *Queue) Get(id string)(Job,error){
  q.mu.Lock();defer q.mu.Unlock()
  j,ok:=q.jobs[id];if !ok{return Job{},ErrNotFound};return clone(j),nil

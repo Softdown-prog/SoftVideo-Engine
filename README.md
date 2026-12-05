@@ -13,7 +13,8 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Fade-in, fade-out e passagem por preto: [guia](docs/TRANSITIONS.md).
 - Dissolução cruzada de vídeo e áudio: [guia](docs/CROSSFADE.md).
 - Zoom e movimentos de câmera digitais: [guia](docs/MOTION.md).
-- Próximos passos: legendas temporizadas, revisão visual, captura Playwright e MCP.
+- Legendas temporizadas por clipe: [guia](docs/CAPTIONS.md).
+- Próximos passos: revisão visual, captura Playwright e MCP.
 
 ## Desenvolvimento
 Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go run ./cmd/softvideo`.

@@ -28,4 +28,5 @@ type Clip struct {
  ZoomTo int `json:"zoom_to,omitempty"`
  PanX int `json:"pan_x,omitempty"`
  PanY int `json:"pan_y,omitempty"`
+ Captions []TimedCaption `json:"captions,omitempty"`
 }
