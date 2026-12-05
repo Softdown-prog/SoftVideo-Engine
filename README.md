@@ -25,7 +25,8 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Captura local de jogos com Playwright/Chromium: [guia](docs/CAPTURE.md).
 - Captura com importação e submissão automática de render: [guia](docs/CAPTURE_PIPELINE.md).
 - Captura experimental por relógio virtual a 30 FPS: [guia](docs/FIXED_CAPTURE.md).
-- Próximos passos: validação do modo fixo nos jogos, interoperabilidade MCP, isolamento, quotas e Docker/Painel.
+- Preparação Docker do motor e captura independente: [guia para Dot/Painel](docs/DOCKER.md).
+- Pendências: CI Docker, deploy somente mediante autorização, quotas, isolamento adicional, validação nos jogos e interoperabilidade MCP.
 
 ## Desenvolvimento
 Go 1.24 ou superior, FFmpeg/FFprobe e fonte DejaVu Sans. `go test ./...` e `go run ./cmd/softvideo`.

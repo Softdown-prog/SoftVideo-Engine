@@ -1,6 +1,6 @@
 # Fase 6C — autenticação e acesso privado
 
-O servidor continua escutando apenas em 127.0.0.1:8080. Sem configuração de token, mantém o modo local de desenvolvimento, confiando nos processos da máquina; não exponha esse modo por proxy.
+Por padrão o servidor escuta apenas em 127.0.0.1:8080. O modo Docker aceita SOFTVIDEO_BIND=0.0.0.0:8080 exclusivamente com autenticação habilitada, com publicação no loopback do host pelo Compose (veja DOCKER.md). Sem configuração de token, mantém o modo local de desenvolvimento, confiando nos processos da máquina; não exponha esse modo por proxy.
 
 Configure SOFTVIDEO_API_TOKEN com 32 bytes aleatórios em hexadecimal minúsculo (64 caracteres, por exemplo gerados localmente com openssl rand -hex 32). Opcionalmente configure SOFTVIDEO_READ_TOKEN com outro token independente do mesmo formato. Nunca coloque valores reais no Git, URLs ou logs. A configuração inválida encerra o processo antes de abrir a fila. Com token configurado, todas as rotas, inclusive health, exigem Authorization: Bearer TOKEN. Token de controle permite todas as rotas; token de leitura permite GET/HEAD (incluindo revisão e download), não permite upload, submit, cancelamento nem validação POST. Sem token de controle, não se aceita token somente leitura. Não há separação por usuário ou propriedade do job: cada token tem acesso aos recursos globais da instância conforme o papel.
 

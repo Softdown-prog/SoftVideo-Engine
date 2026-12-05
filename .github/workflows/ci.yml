@@ -38,3 +38,35 @@ jobs:
       - run: go build -o "$RUNNER_TEMP/softvideo-test-engine" ./cmd/softvideo
         working-directory: .
       - run: SOFTVIDEO_TEST_ENGINE="$RUNNER_TEMP/softvideo-test-engine" npm test
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure ephemeral token
+        run: |
+          token=$(openssl rand -hex 32)
+          echo "::add-mask::$token"
+          echo "SOFTVIDEO_API_TOKEN=$token" >> "$GITHUB_ENV"
+          echo "SOFTVIDEO_HOST_PORT=18080" >> "$GITHUB_ENV"
+      - name: Build and smoke-test engine image
+        run: |
+          docker compose build
+          if docker run --rm softvideo-engine:local; then
+            echo "Expected missing-token startup failure"
+            exit 1
+          fi
+          docker compose up -d --wait --wait-timeout 90
+          docker compose exec -T engine ffmpeg -nostdin -v error -f lavfi -i color=blue:s=160x90:r=30:d=2 -c:v libx264 -threads 1 /tmp/smoke.mp4
+          docker compose cp engine:/tmp/smoke.mp4 "$RUNNER_TEMP/smoke.mp4"
+          python3 scripts/docker-smoke.py render "$RUNNER_TEMP/smoke.mp4" "$RUNNER_TEMP/job-id"
+          docker compose restart engine
+          docker compose up -d --wait --wait-timeout 90
+          python3 scripts/docker-smoke.py verify "$RUNNER_TEMP/job-id"
+      - name: Remove ephemeral engine
+        if: always()
+        run: docker compose down -v
+      - name: Build and test independent capture image
+        run: |
+          docker build -f capture/Dockerfile -t softvideo-capture:ci .
+          docker run --rm --init --shm-size=256m --entrypoint node softvideo-capture:ci --test

@@ -4,3 +4,7 @@
 
 /capture/node_modules/
 /capture/*.webm
+
+/.env
+/.env.*
+!/.env.example
