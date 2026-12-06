@@ -46,6 +46,7 @@ func validateCaptions(p Project)error{
 
 // Clone copies all mutable nested timeline data for queue ownership.
 func (p Project) Clone()Project{
+ p.SoundEffects=append([]SoundEffect(nil),p.SoundEffects...)
  p.Clips=append([]Clip(nil),p.Clips...)
  for i:=range p.Clips{p.Clips[i].Captions=append([]TimedCaption(nil),p.Clips[i].Captions...)}
  return p

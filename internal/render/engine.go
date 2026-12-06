@@ -46,7 +46,11 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
  if p.HasCrossfade(){
   if err=renderCrossfade(ctx,p,dir,result);err!=nil{return err}
  }else if err=exec.CommandContext(ctx,"ffmpeg","-nostdin","-v","error","-f","concat","-safe","1","-protocol_whitelist","file","-i",manifest,"-c","copy","-movflags","+faststart",result).Run();err!=nil{return err}
- if p.SoundtrackID!=""{
+ if p.HasAdvancedAudio(){
+  mixed:=filepath.Join(dir,"advanced-audio.mp4")
+  if err=e.mixAdvancedAudio(ctx,p,result,mixed);err!=nil{return fmt.Errorf("advanced audio: %w",err)}
+  result=mixed
+ }else if p.SoundtrackID!=""{
   mixed:=filepath.Join(dir,"mixed.mp4")
   if err=e.mixSoundtrack(ctx,p,result,mixed);err!=nil{return fmt.Errorf("soundtrack: %w",err)}
   result=mixed

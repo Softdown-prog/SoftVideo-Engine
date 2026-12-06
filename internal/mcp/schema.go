@@ -17,6 +17,7 @@ func schemaFor(t reflect.Type)schema{
  if s,ok:=backgroundSchema(t);ok{return s}
  if s,ok:=typographySchema(t);ok{return s}
  if s,ok:=motionBatchSchema(t);ok{return s}
+ if s,ok:=audioProcessingSchema(t);ok{return s}
  switch t.Kind(){
  case reflect.Struct:
   props:=map[string]any{};required:=[]string{}

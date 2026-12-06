@@ -35,7 +35,8 @@ func clipAudio(p timeline.Project,c timeline.Clip,original bool)(inputs,outputs 
   stream="1:a:0";volume="1.00"
  }
  prefix:="";if original{prefix=speedAudio(c)}
- outputs=[]string{"-map",stream,"-af",prefix+"aresample=48000,volume="+volume+",apad"+fadeFilters(c,true),"-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-shortest"}
+ processing:="";if original{processing=originalAudioFilters(p)}
+ outputs=[]string{"-map",stream,"-af",prefix+"aresample=48000,"+processing+"volume="+volume+",apad"+fadeFilters(c,true),"-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-shortest"}
  return
 }
 

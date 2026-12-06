@@ -3,7 +3,7 @@ package timeline
 import "fmt"
 
 func (p Project) HasAudio() bool {
- return p.AudioMode=="original" || p.SoundtrackID!=""
+ return p.AudioMode=="original" || p.SoundtrackID!="" || len(p.SoundEffects)>0
 }
 
 func validateAudio(p Project) error {

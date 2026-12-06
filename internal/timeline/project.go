@@ -38,6 +38,13 @@ type Project struct {
  OriginalVolume int `json:"original_volume,omitempty"`
  SoundtrackID string `json:"soundtrack_id,omitempty"`
  SoundtrackVolume int `json:"soundtrack_volume,omitempty"`
+ EQBass EQGain `json:"eq_bass,omitempty"`
+ EQMid EQGain `json:"eq_mid,omitempty"`
+ EQTreble EQGain `json:"eq_treble,omitempty"`
+ AudioDenoise NoiseReduction `json:"audio_denoise,omitempty"`
+ LoudnessLUFS LoudnessTarget `json:"loudness_lufs,omitempty"`
+ Ducking DuckingStrength `json:"ducking,omitempty"`
+ SoundEffects []SoundEffect `json:"sound_effects,omitempty"`
  OverlayID string `json:"overlay_id,omitempty"`
  OverlayX int `json:"overlay_x,omitempty"`
  OverlayY int `json:"overlay_y,omitempty"`
