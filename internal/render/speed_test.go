@@ -38,7 +38,9 @@ func TestSpeedRender(t *testing.T){
    count:=0;prev:=int16(0)
    for i:=12000;i<36000;i++{v:=int16(binary.LittleEndian.Uint16(pcm[i*2:]));if prev<0&&v>=0{count++};prev=v}
    if count<205||count>235{t.Fatal("pitch changed",count)}
-   raw,err:=exec.Command("ffmpeg","-v","error","-i",out,"-vf","scale=2:2,format=rgb24","-f","rawvideo","-threads","1","-").Output()
+   // Inspect decoded frames without CFR conversion: the AAC concat remux
+   // can offset video PTS by encoder priming, which otherwise inserts a frame.
+   raw,err:=exec.Command("ffmpeg","-v","error","-i",out,"-vf","scale=2:2,format=rgb24","-fps_mode","passthrough","-f","rawvideo","-threads","1","-").Output()
    if err!=nil||len(raw)!=360{t.Fatal(len(raw),err)}
    last:=raw[29*12:];if (last[2]>170)!=tc.blue||(!tc.blue&&last[0]<170){t.Fatal("wrong source endpoint",last)}
   })
