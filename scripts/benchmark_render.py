@@ -12,25 +12,20 @@ import tempfile
 import time
 
 
-def sample_rss(pid):
-    seen, pending, total = set(), [pid], 0
-    while pending:
-        current = pending.pop()
-        if current in seen:
-            continue
-        seen.add(current)
-        root = Path('/proc') / str(current)
+def sample_rss(group):
+    """Sum RSS of the isolated render process group, including FFmpeg."""
+    total = 0
+    for root in Path('/proc').glob('[0-9]*'):
         try:
+            # comm may contain spaces or parentheses; parse after its last ).
+            fields = (root / 'stat').read_text().rsplit(')', 1)[1].split()
+            if int(fields[2]) != group:
+                continue
             for line in (root / 'status').read_text().splitlines():
                 if line.startswith('VmRSS:'):
                     total += int(line.split()[1]) * 1024
                     break
-            for task in (root / 'task').iterdir():
-                try:
-                    pending.extend(map(int, (task / 'children').read_text().split()))
-                except FileNotFoundError:
-                    pass
-        except FileNotFoundError:
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
             pass
     return total
 

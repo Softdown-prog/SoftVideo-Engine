@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -9,12 +10,30 @@ from benchmark_render import probe, sample_bytes, sample_rss
 
 class BenchmarkTests(unittest.TestCase):
     def test_measurement_helpers(self):
-        self.assertGreater(sample_rss(os.getpid()), 0)
+        self.assertGreater(sample_rss(os.getpgrp()), 0)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / 'data').write_bytes(b'abc')
             (root / 'link').symlink_to(root / 'data')
             self.assertEqual(sample_bytes(root), 3)
+
+    def test_child_group_is_counted(self):
+        # A parent and child live in a separate process group. The child
+        # touches 32 MiB before signalling readiness.
+        child = "import time; b=bytearray(32*1024*1024); print('ready',flush=True); time.sleep(10)"
+        parent = "import subprocess,sys; p=subprocess.Popen([sys.executable,'-c',sys.argv[1]]); p.wait()"
+        proc = subprocess.Popen([sys.executable, '-c', parent, child], stdout=subprocess.PIPE, start_new_session=True)
+        try:
+            self.assertEqual(proc.stdout.readline().strip(), b'ready')
+            self.assertGreater(sample_rss(proc.pid), 32 * 1024 * 1024)
+        finally:
+            import signal
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait(timeout=5)
+            proc.stdout.close()
 
     def test_real_output(self):
         with tempfile.TemporaryDirectory() as tmp:
