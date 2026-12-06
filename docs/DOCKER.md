@@ -34,3 +34,5 @@ a troca, não interromper o job. Resposta 200 bloqueia novas submissões por
 Use o mesmo volume de mídias/jobs e a mesma porta loopback. Não apague o volume.
 Valide a saúde autenticada e restaure o digest anterior se a candidata falhar.
 Não use o mecanismo do CH Blender para gerenciar este serviço.
+
+Benchmark de operador, sem instalação automática: veja BENCHMARK.md. Resultados fora da VPS não homologam o ambiente real.

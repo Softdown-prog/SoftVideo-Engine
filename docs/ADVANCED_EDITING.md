@@ -46,6 +46,6 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 - [x] Catálogo de capacidades via REST/MCP e exemplo de timeline; ver AGENT_TOOLS.md.
 - [x] Comparação visual antes/depois e seis presets de exportação 9:16/16:9/1:1, 720/1080; ver AGENT_TOOLS.md. Benchmark e homologação reais pendentes.
 - [ ] Testes de trailers de Terrania e Lan House Simulator em ambiente autorizado, sem modificar gameplay; validar legibilidade de pixel art e HUD.
-- [ ] Benchmark CPU/RAM/disco; quotas, limpeza de histórico, isolamento e interoperabilidade MCP independente continuam pendentes da primeira etapa.
+- [ ] Benchmark CPU/RAM/disco: procedimento reproduzível e script de operador em BENCHMARK.md; homologação da VPS, quotas, limpeza de histórico, isolamento e interoperabilidade MCP independente permanecem pendentes.
 
 Ordem inicial: corrigir CI Docker, perfis de exportação, ajustes de imagem e catálogo de transições. Depois molduras e legendas. Recursos pesados (interpolação, super-resolução neural, restauração) são experimentais e não devem ser ativados por padrão. Aumento de resolução ou FPS não cria detalhes ou movimento reais ausentes no material original.

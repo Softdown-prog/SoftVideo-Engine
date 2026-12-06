@@ -43,6 +43,7 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Velocidade, curvas de zoom e recorte estático: [guia](docs/MOTION_BATCH.md).
 - Equalização, redução de ruído, loudness, ducking e efeitos sonoros: [guia](docs/AUDIO_BATCH.md).
 - Catálogo de capacidades, presets de exportação e comparação visual antes/depois: [guia](docs/AGENT_TOOLS.md).
+- Benchmark local de perfis de codificação e verificação audiovisual: [guia](docs/BENCHMARK.md).
 - Segunda etapa de edição avançada: [roadmap](docs/ADVANCED_EDITING.md).
 - Pendências: deploy somente mediante autorização, quotas, isolamento adicional, validação nos jogos e interoperabilidade MCP.
 
