@@ -77,7 +77,7 @@ func TestIntegratedMCP(t *testing.T){
  if !bytes.Contains(init,[]byte(ProtocolVersion)){t.Fatal("protocol mismatch")}
  if err=enc.Encode(map[string]string{"jsonrpc":"2.0","method":"notifications/initialized"});err!=nil{t.Fatal(err)}
  var listed struct{Tools []Tool `json:"tools"`}
- if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=14{t.Fatal("unexpected tool registry",err)}
+ if err=json.Unmarshal(rpc("tools/list",map[string]any{}),&listed);err!=nil||len(listed.Tools)!=17{t.Fatal("unexpected tool registry",err)}
  call:=func(name string,args any)ToolResult{
   t.Helper()
   var r ToolResult
@@ -85,6 +85,11 @@ func TestIntegratedMCP(t *testing.T){
   return r
  }
  call("health",map[string]any{})
+ var caps struct{Rendering bool `json:"rendering_enabled"`;Media bool `json:"media_enabled"`;Example timeline.Project `json:"example_project"`}
+ if err=json.Unmarshal([]byte(call("get_capabilities",map[string]any{}).Content[0].Text),&caps);err!=nil||!caps.Rendering||!caps.Media{t.Fatal(caps,err)}
+ if err:=timeline.Validate(caps.Example);err!=nil{t.Fatal(err)}
+ var exports struct{Presets []timeline.ExportPreset `json:"presets"`}
+ if err=json.Unmarshal([]byte(call("get_export_presets",map[string]any{}).Content[0].Text),&exports);err!=nil||len(exports.Presets)!=6{t.Fatal(exports,err)}
  var parsed struct{Captions []timeline.TimedCaption `json:"captions"`}
  if err=json.Unmarshal([]byte(call("parse_subtitles",map[string]string{"format":"vtt","text":"WEBVTT\n\n00:00.000 --> 00:01.000\nRPG"}).Content[0].Text),&parsed);err!=nil||len(parsed.Captions)!=1{t.Fatal(parsed,err)}
  var layouts struct{Version int `json:"version"`;Templates []timeline.LayoutTemplate `json:"templates"`}
@@ -123,8 +128,30 @@ func TestIntegratedMCP(t *testing.T){
  if err=json.Unmarshal([]byte(call("get_quality",idArgs{ID:id}).Content[0].Text),&quality);err!=nil||!quality.HasAudio||quality.ScannedMS<900||quality.ScannedMS>1100{t.Fatal(quality,err)}
  var metrics review.ImageMetricsReport
  if err=json.Unmarshal([]byte(call("get_image_metrics",map[string]any{"id":id,"at_ms":[]int{0,500}}).Content[0].Text),&metrics);err!=nil||metrics.Version!=1||len(metrics.Samples)!=2||metrics.Samples[1].AtMS!=500{t.Fatal(metrics,err)}
+ p.Clips[0].Brightness=10
+ var second jobs.Job
+ if err=json.Unmarshal([]byte(call("submit_render",projectArgs{Project:p}).Content[0].Text),&second);err!=nil{t.Fatal(err)}
+ secondID:=second.ID
+ deadline=time.Now().Add(15*time.Second)
+ for time.Now().Before(deadline){
+  if err=json.Unmarshal([]byte(call("get_render",idArgs{ID:secondID}).Content[0].Text),&second);err!=nil{t.Fatal(err)}
+  if second.Status==jobs.Succeeded{break}
+  if second.Status==jobs.Failed||second.Status==jobs.Cancelled{t.Fatal(second)}
+  time.Sleep(20*time.Millisecond)
+ }
+ if second.Status!=jobs.Succeeded{t.Fatal("second render did not complete")}
+ comp:=call("compare_renders",map[string]any{"id":id,"other_id":secondID,"at_ms":[]int{0,500},"max_edge":160})
+ if len(comp.Content)!=2||comp.Content[1].Type!="image"{t.Fatal("missing comparison image")}
+ cmpBytes,err:=base64.StdEncoding.DecodeString(comp.Content[1].Data);if err!=nil{t.Fatal(err)}
+ cmpImg,err:=jpeg.Decode(bytes.NewReader(cmpBytes));if err!=nil||cmpImg.Bounds().Dx()!=320||cmpImg.Bounds().Dy()!=320{t.Fatal("invalid comparison",err)}
  readonly,err:=NewConfiguredClient(server.URL,readToken);if err!=nil{t.Fatal(err)}
  readonly.http.Transport=httpClient.Transport
+ if r:=readonly.call(ctx,"get_capabilities",nil);r.IsError{t.Fatal(r)}
+ if r:=readonly.call(ctx,"get_export_presets",nil);r.IsError{t.Fatal(r)}
+ cmpArgs,_:=json.Marshal(map[string]any{"id":id,"other_id":secondID,"at_ms":[]int{0}})
+ if r:=readonly.call(ctx,"compare_renders",cmpArgs);r.IsError{t.Fatal(r)}
+ request("GET","/v1/capabilities","",nil,401)
+ request("GET","/v1/jobs/"+id+"/compare?other_id="+secondID+"&at_ms=0","",nil,401)
  if r:=readonly.call(ctx,"get_layout_templates",nil);r.IsError{t.Fatal("read token cannot read layouts")}
  if r:=readonly.call(ctx,"get_layout_templates",json.RawMessage(`{"unknown":1}`));!r.IsError{t.Fatal("unexpected layout arguments")}
  request("GET","/v1/presets/layout?foo=1",readToken,nil,400)

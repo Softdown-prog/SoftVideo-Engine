@@ -70,5 +70,5 @@ func tools()[]Tool{
   {"get_render","Get render status and project by job ID.",id},
   {"cancel_render","Cancel a queued or running render by job ID.",id},
   {"get_media","Read metadata of previously imported media by ID.",id},
- },reviewTools()...)
+ },append(reviewTools(),agentTools()...)...)
 }

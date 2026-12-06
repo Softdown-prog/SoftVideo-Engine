@@ -24,6 +24,7 @@ func NewWithJobs(store *media.Store,q *jobs.Queue) http.Handler {
  registerTransitionPresets(mux)
  registerLayoutTemplates(mux)
  registerSubtitles(mux)
+ registerCapabilities(mux,store!=nil,q!=nil)
  if store!=nil {registerMedia(mux,store)}
  if q!=nil {registerJobs(mux,q);registerReview(mux,q)}
  return mux

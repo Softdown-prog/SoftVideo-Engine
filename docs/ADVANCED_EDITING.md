@@ -43,8 +43,8 @@ Preservar o contrato JSON v1 e o comportamento de projetos existentes: campos no
 
 ## 14 — ferramentas de agente e validação
 
-- [ ] Catálogo de capacidades via REST/MCP e exemplos de timeline; esquemas acompanham os campos novos.
-- [ ] Comparação visual antes/depois, presets de exportação 9:16/16:9/1:1, 720p/1080p; respeitar limites da VPS.
+- [x] Catálogo de capacidades via REST/MCP e exemplo de timeline; ver AGENT_TOOLS.md.
+- [x] Comparação visual antes/depois e seis presets de exportação 9:16/16:9/1:1, 720/1080; ver AGENT_TOOLS.md. Benchmark e homologação reais pendentes.
 - [ ] Testes de trailers de Terrania e Lan House Simulator em ambiente autorizado, sem modificar gameplay; validar legibilidade de pixel art e HUD.
 - [ ] Benchmark CPU/RAM/disco; quotas, limpeza de histórico, isolamento e interoperabilidade MCP independente continuam pendentes da primeira etapa.
 

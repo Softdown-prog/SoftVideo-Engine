@@ -6,7 +6,7 @@ Inicie a API SoftVideo Engine (go run ./cmd/softvideo) e compile a ponte com go 
 {"mcpServers":{"softvideo":{"command":"/caminho/softvideo-mcp","args":[]}}}
 ```
 
-A ponte negocia explicitamente a revisão MCP 2025-06-18, usa JSON-RPC delimitado por linhas e implementa initialize, notifications/initialized, ping, tools/list e tools/call. O cliente precisa aceitar essa revisão. Ferramentas: health, validate_project, submit_render, get_render, cancel_render, get_media, get_frame, get_sheet, get_quality, get_image_presets, get_image_metrics, get_transition_presets, get_layout_templates. Projetos usam o mesmo contrato Go v1, validação semântica e fila REST. Os resultados JSON da API são devolvidos como conteúdo textual MCP; erros de execução usam isError.
+A ponte negocia explicitamente a revisão MCP 2025-06-18, usa JSON-RPC delimitado por linhas e implementa initialize, notifications/initialized, ping, tools/list e tools/call. O cliente precisa aceitar essa revisão. Ferramentas: health, validate_project, submit_render, get_render, cancel_render, get_media, get_frame, get_sheet, get_quality, get_image_presets, get_image_metrics, get_transition_presets, get_layout_templates, parse_subtitles, get_capabilities, get_export_presets, compare_renders. Projetos usam o mesmo contrato Go v1, validação semântica e fila REST. Os resultados JSON da API são devolvidos como conteúdo textual MCP; erros de execução usam isError.
 
 A ponte não executa FFmpeg diretamente, não cria uma segunda fila, não aceita URLs, caminhos ou comandos arbitrários. Destino padrão 127.0.0.1:8080 ou origem HTTPS configurada pelo operador (veja SECURITY.md), sem proxy de ambiente ou redirecionamentos HTTP, timeout de 10 segundos para operações comuns e de 25/65/100 segundos para quadro/mosaico/qualidade, limite de 2 MiB por mensagem de entrada e retorno bruto da API e processamento sequencial. IDs de consulta devem ser 32 dígitos hexadecimais minúsculos. Mídia deve ser importada pela REST previamente.
 
@@ -33,3 +33,7 @@ get_transition_presets recebe argumentos vazios e retorna sugestões de duraçã
 get_layout_templates recebe argumentos vazios e retorna três modelos com settings editáveis, sugestões de título/CTA e áreas seguras indicativas. Veja LAYOUT_TEMPLATES.md.
 
 parse_subtitles: texto SRT/VTT simples, retorna cues editáveis; requer token de escrita. Veja CAPTION_BATCH.md.
+
+## Fase 14
+
+get_capabilities, get_export_presets e compare_renders: veja AGENT_TOOLS.md.

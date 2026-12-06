@@ -1,0 +1,11 @@
+# Fase 14 — ferramentas para agentes
+
+GET /v1/capabilities (MCP get_capabilities) retorna catálogo v1 de funcionalidades, serviços habilitados, limites gerais, catálogos e exemplo de projeto válido estruturalmente. Substitua o media_id ilustrativo por ID importado; não é mídia existente. Não garante compatibilidade de filtros instalados nem desempenho; valide a timeline completa.
+
+GET /v1/presets/export (MCP get_export_presets) retorna seis presets editáveis de 30 FPS, H.264 MP4, com áudio AAC opcional. 9:16: 720x1280 e 1080x1920; 16:9: 1280x720 e 1920x1080; 1:1: 720x720 e 1080x1080. Perfil standard para 720 e high para 1080. Copie settings para projeto; ajuste margens, fontes, logo e demais campos conforme resolução. Não altera automaticamente projetos ou jobs. 1080p não recria detalhes perdidos.
+
+GET /v1/jobs/{id}/compare?other_id=ID_DEPOIS&at_ms=0,500&max_edge=320 ou MCP compare_renders {"id":"ID_ANTES","other_id":"ID_DEPOIS","at_ms":[0,500],"max_edge":320}. IDs distintos de renders concluídos, dimensões, FPS e duração nominal iguais; 1..4 tempos crescentes dentro da duração. JPEG com duas colunas (antes/esquerda, depois/direita), uma linha por timestamp, células quadradas 64..320 px. Usa a vaga compartilhada de revisão, 60 s no servidor, 65 s no MCP, 2 MiB JPEG. Rejeita quadro ausente, parâmetros inválidos e incompatibilidade; sem resultado parcial. Token de leitura autorizado. O agente deve verificar equivalência das cenas: o servidor não alinha conteúdo nem decide qual imagem é melhor. Métricas de luma, contraste e gradiente disponíveis separadamente em get_image_metrics.
+
+Fluxo: health -> get_capabilities -> get_export_presets/get_layout_templates/get_image_presets -> importar mídia pela REST -> validate_project -> submit_render -> get_render -> get_frame/get_quality/get_image_metrics -> comparar duas versões via compare_renders -> baixar pela REST. Não executar filtros arbitrários.
+
+Testes sintéticos cobrem seis presets, argumentos, catálogo, imagens de comparação, autenticação e integração MCP. Homologação real Terrania/LHS, benchmark CPU/RAM/disco, quotas, limpeza de histórico, isolamento e cliente MCP independente permanecem pendentes. Não houve instalação ou deploy na VPS.
