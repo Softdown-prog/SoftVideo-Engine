@@ -6,6 +6,8 @@ import (
  "math"
  "os/exec"
  "path/filepath"
+ "strconv"
+ "strings"
  "testing"
  "github.com/Softdown-prog/SoftVideo-Engine/internal/timeline"
 )
@@ -26,7 +28,21 @@ func TestAdvancedAudioMix(t *testing.T){
   if err:=engine.Render(ctx,p,out);err!=nil{t.Fatal(err)}
   if err:=verifyFrames(ctx,out,120);err!=nil{t.Fatal(err)}
   pcm,err:=exec.Command("ffmpeg","-v","error","-i",out,"-map","0:a:0","-ac","1","-ar","48000","-f","s16le","-").Output()
-  if err!=nil||len(pcm)<382000||len(pcm)>388096{t.Fatal("invalid audio duration",len(pcm),err)}
+  // The legacy reference mix can expose up to two AAC-LC frames of
+  // padding/latency variation across FFmpeg versions. It is used only
+  // as the amplitude reference; advanced mixes must also meet the
+  // nominal stream duration independently of decoded padding.
+  const want=4*48000*2
+  const aacFrameBytes=1024*2
+  minBytes:=want-aacFrameBytes
+  if !p.HasAdvancedAudio(){minBytes=want-2*aacFrameBytes}
+  if err!=nil||len(pcm)%2!=0||len(pcm)<minBytes||len(pcm)>want+2*aacFrameBytes{t.Fatal(name,"invalid audio duration",len(pcm),err)}
+  if p.HasAdvancedAudio(){
+   raw,err:=exec.Command("ffprobe","-v","error","-select_streams","a:0","-show_entries","stream=duration","-of","default=nw=1:nk=1",out).Output()
+   if err!=nil{t.Fatal(name,err)}
+   duration,err:=strconv.ParseFloat(strings.TrimSpace(string(raw)),64)
+   if err!=nil||math.IsNaN(duration)||math.IsInf(duration,0)||math.Abs(duration-4)>0.005{t.Fatal(name,"advanced audio stream duration differs from timeline",duration,err)}
+  }
   return pcm
  }
  amplitude:=func(pcm []byte,hz,start,end int)float64{
