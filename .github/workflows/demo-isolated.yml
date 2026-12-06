@@ -1,0 +1,28 @@
+name: SoftVideo isolated demo
+on:
+  push:
+    branches: [qa/softvideo-demo-20261206]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build exact engine
+        run: |
+          mkdir -p "$RUNNER_TEMP/demo"
+          go build -o "$RUNNER_TEMP/demo/softvideo" ./cmd/softvideo
+          go build -o "$RUNNER_TEMP/demo/softvideo-render" ./cmd/softvideo-render
+      - name: Export test binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-engine-binaries
+          path: ${{ runner.temp }}/demo/
+          retention-days: 1
+          if-no-files-found: error
