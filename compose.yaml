@@ -9,6 +9,7 @@ services:
     restart: unless-stopped
     environment:
       SOFTVIDEO_API_TOKEN: "${SOFTVIDEO_API_TOKEN:?configure a random control token}"
+      SOFTVIDEO_WATERMARK_KEY: "${SOFTVIDEO_WATERMARK_KEY:-}"
       SOFTVIDEO_READ_TOKEN: "${SOFTVIDEO_READ_TOKEN:-}"
     ports:
       - "127.0.0.1:${SOFTVIDEO_HOST_PORT:-8080}:8080"

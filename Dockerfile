@@ -6,7 +6,8 @@ COPY internal/ ./internal/
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/softvideo ./cmd/softvideo && \
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/softvideo-mcp ./cmd/softvideo-mcp && \
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/softvideo-render ./cmd/softvideo-render && \
-    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/softvideo-health ./cmd/softvideo-health
+    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/softvideo-health ./cmd/softvideo-health && \
+    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/softvideo-watermark ./cmd/softvideo-watermark
 
 FROM ubuntu:24.04
 ARG SOFTVIDEO_SOURCE_SHA=local

@@ -36,6 +36,7 @@ Motor audiovisual headless para agentes de IA. Sem editor gráfico: a edição m
 - Molduras com margens independentes, bordas e alinhamento: [guia](docs/FRAME_LAYOUT.md).
 - Fundos em gradiente e desfoque animado: [guia](docs/BACKGROUNDS.md).
 - Logos PNG transparentes e marcas d'água: [guia](docs/OVERLAYS.md).
+- Assinatura espacial automática de baixa visibilidade e verificador local: [guia](docs/WATERMARK.md).
 - Templates de divulgação vertical e quadrado via REST/MCP: [guia](docs/LAYOUT_TEMPLATES.md).
 - Tipografia configurável com seis fontes DejaVu: [guia](docs/TYPOGRAPHY.md).
 - Legendas com modo seguro, fades e importação SRT/VTT: [guia](docs/CAPTION_BATCH.md).

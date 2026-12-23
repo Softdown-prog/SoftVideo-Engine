@@ -60,6 +60,8 @@ func (e Engine) Render(ctx context.Context,p timeline.Project,output string) err
   if err=renderOverlay(ctx,p,result,logo,overlaid);err!=nil{return fmt.Errorf("overlay: %w",err)}
   result=overlaid
  }
+ marked:=filepath.Join(dir,"marked.mp4")
+ if err=renderWatermark(ctx,p,result,marked);err!=nil{return err}
  if err=ctx.Err();err!=nil{return err}
- return os.Rename(result,output)
+ return os.Rename(marked,output)
 }
